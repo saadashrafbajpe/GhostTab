@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "GhostTab",
+  "version": "1.0.0",
+  "description": "Save your tabs. Save your thoughts. Resume your work.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GhostTab"
+  }
+}
