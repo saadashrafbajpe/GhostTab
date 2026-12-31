@@ -65,10 +65,11 @@ function category(host) {
     }
 
     return "General";
+
 }
 
 
-// Return selected websites
+// Get selected websites
 
 function selected() {
 
@@ -77,7 +78,7 @@ function selected() {
 }
 
 
-// Update selection and dropdown
+// Update selected tabs and dropdown
 
 function update() {
 
@@ -106,7 +107,9 @@ function update() {
     }
 
     if (chosen.some(page => page.url === previous)) {
+
         start.value = previous;
+
     }
 
     el("saveButton").disabled =
@@ -115,7 +118,7 @@ function update() {
 }
 
 
-// Select or deselect all websites
+// Select or deselect all tabs
 
 toggle.onclick = () => {
 
@@ -142,7 +145,7 @@ async function loadTabs() {
 
     list.replaceChildren();
 
-    // Verify tab permissions
+    // Verify permissions
 
     if (!await chrome.permissions.contains({
         permissions: ["tabs"]
@@ -162,27 +165,25 @@ async function loadTabs() {
 
         const url = tab.url;
 
-        // Ignore internal Chrome pages
-
         if (!/^https?:\/\//i.test(url)) continue;
 
         const host = new URL(url).hostname;
 
         const title = tab.title || host;
 
-        // Detect duplicate URLs
+        // Detect duplicates
 
         const duplicate = seen.has(url);
 
         seen.add(url);
 
-        // Create website row
+        // Website row
 
         const row = document.createElement("label");
 
         row.title = url;
 
-        // Create checkbox
+        // Checkbox
 
         const box = document.createElement("input");
 
@@ -219,8 +220,6 @@ async function loadTabs() {
 
     }
 
-    // Calculate duplicate count
-
     const extra = pages.length - seen.size;
 
     el("webTabCount").textContent =
@@ -238,7 +237,7 @@ async function loadTabs() {
 }
 
 
-// Retrieve saved workspaces
+// Read saved workspaces
 
 async function readSaved() {
 
@@ -267,17 +266,203 @@ async function readSaved() {
 }
 
 
-// Display latest saved workspace
+// Create HTML elements dynamically
 
-function preview(items) {
+function add(parent, tag, text) {
 
-    if (!items.length) return;
+    const node = document.createElement(tag);
 
-    el("latest").textContent = items[0].name;
+    node.textContent = text;
 
-    el("summary").textContent = items[0].next
-        ? "Next: " + items[0].next
-        : "Saved on this device";
+    parent.append(node);
+
+    return node;
+
+}
+
+
+// Validate saved website URLs
+
+function safePage(tab) {
+
+    try {
+
+        const protocol = new URL(tab.url).protocol;
+
+        return ["https:", "http:"].includes(protocol);
+
+    } catch {
+
+        return false;
+
+    }
+
+}
+
+
+// Resume My Brain dashboard
+
+function render(items) {
+
+    const history = el("history");
+
+    history.replaceChildren();
+
+    el("total").textContent = items.length;
+
+    // Empty dashboard
+
+    if (!items.length) {
+
+        add(
+            history,
+            "p",
+            "👻 No saved workspaces yet."
+        ).className = "empty";
+
+    }
+
+    // Display all workspaces
+
+    for (const w of items) {
+
+        if (!w || !Array.isArray(w.tabs)) continue;
+
+        const valid = w.tabs.filter(safePage);
+
+        const first =
+            valid.find(tab => tab.url === w.start)
+            || valid[0];
+
+        // Create workspace card
+
+        const card = add(history, "article", "");
+
+        add(card, "h4", w.name);
+
+        // Display time and date
+
+        add(
+            card,
+            "small",
+            new Date(w.time).toLocaleString()
+        );
+
+        // Display next task
+
+        if (w.next) {
+
+            add(
+                card,
+                "p",
+                "Next: " + w.next
+            ).className = "next";
+
+        }
+
+        // Display progress
+
+        if (w.progress) {
+
+            add(card, "p", "Progress: " + w.progress);
+
+        }
+
+        // Display personal notes
+
+        if (w.notes) {
+
+            add(card, "p", "Notes: " + w.notes);
+
+        }
+
+        // Check for valid websites
+
+        if (!first) {
+
+            add(card, "p", "No usable web links.");
+
+            continue;
+
+        }
+
+        // Display continuation website
+
+        add(
+            card,
+            "p",
+            "Continue from: " + (first.title || first.url)
+        );
+
+        // Create action buttons
+
+        const actions = add(card, "div", "");
+
+        actions.className = "actions";
+
+        const one = add(
+            actions,
+            "button",
+            "Continue"
+        );
+
+        const all = add(
+            actions,
+            "button",
+            "Restore all (" + valid.length + ")"
+        );
+
+        const feedback = add(card, "small", "");
+
+        // Open continuation website
+
+        one.onclick = () => openTabs([first], true);
+
+        // Restore complete workspace
+
+        all.onclick = () => openTabs(valid, false);
+
+        // Open saved websites
+
+        async function openTabs(pagesToOpen, active) {
+
+            one.disabled = true;
+            all.disabled = true;
+
+            let opened = 0;
+
+            try {
+
+                for (const page of pagesToOpen) {
+
+                    await chrome.tabs.create({
+                        url: page.url,
+                        active: active
+                    });
+
+                    opened++;
+
+                }
+
+                feedback.textContent =
+                    "Opened " + opened + " tab(s).";
+
+            } catch {
+
+                feedback.textContent =
+                    "Opened " + opened +
+                    ". Check your tabs before retrying.";
+
+            } finally {
+
+                one.disabled = false;
+                all.disabled = false;
+
+            }
+
+        }
+
+    }
 
 }
 
@@ -312,7 +497,7 @@ form.onsubmit = async event => {
         url
     }));
 
-    // Validate workspace name
+    // Validate name
 
     if (!name) {
 
@@ -320,9 +505,10 @@ form.onsubmit = async event => {
             "Enter a workspace name.";
 
         return;
+
     }
 
-    // Validate selected websites
+    // Validate continuation page
 
     if (!tabs.some(tab => tab.url === start.value)) {
 
@@ -330,6 +516,7 @@ form.onsubmit = async event => {
             "Select a tab and choose where to continue.";
 
         return;
+
     }
 
     saving = true;
@@ -342,7 +529,7 @@ form.onsubmit = async event => {
 
     try {
 
-        // Create workspace
+        // Create workspace object
 
         const item = {
 
@@ -364,11 +551,11 @@ form.onsubmit = async event => {
 
         };
 
-        // Retrieve existing workspaces
+        // Retrieve existing data
 
         const old = await readSaved();
 
-        // Store new workspace
+        // Save workspace
 
         await store.set({
             workspaces: [item, ...old]
@@ -383,14 +570,14 @@ form.onsubmit = async event => {
         )) {
 
             throw new Error(
-                "Save could not be verified. Check extension storage."
+                "Save could not be verified."
             );
 
         }
 
-        // Display saved workspace
+        // Refresh dashboard
 
-        preview(saved);
+        render(saved);
 
         form.reset();
 
@@ -423,12 +610,13 @@ form.onsubmit = async event => {
 
 loadTabs().catch(error => {
 
-    list.textContent = "Tab error: " + error.message;
+    list.textContent =
+        "Tab error: " + error.message;
 
 });
 
 readSaved()
-    .then(preview)
+    .then(render)
     .catch(error => {
 
         message.textContent = error.message;

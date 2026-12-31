@@ -96,9 +96,10 @@ h2 {
     margin-top: 5px;
 }
 
-/* Tabs section */
+/* Sections */
 
-.tabs-section {
+.tabs-section,
+.workspace {
     margin-top: 20px;
 }
 
@@ -123,6 +124,8 @@ button:disabled {
     opacity: 0.5;
     cursor: default;
 }
+
+/* Select All button */
 
 #selectAll {
     background: #22d3ee18;
@@ -195,7 +198,7 @@ button:disabled {
     flex-shrink: 0;
 }
 
-/* Category colours */
+/* Website categories */
 
 .Development {
     color: #d8b4fe;
@@ -249,7 +252,7 @@ button:disabled {
     background: transparent;
 }
 
-/* Save Workspace button */
+/* Save Workspace */
 
 #editor {
     margin-top: 18px;
@@ -331,17 +334,17 @@ button:disabled {
     color: #9893ae;
 }
 
-/* Form buttons */
+/* Action buttons */
 
 .actions {
     display: flex;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 16px;
 }
 
 .actions button {
     flex: 1;
-    padding: 12px;
+    padding: 11px;
     border: none;
     border-radius: 10px;
     font-weight: 600;
@@ -369,38 +372,96 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
-/* Resume My Brain */
+/* Resume My Brain dashboard */
 
-.workspace {
-    margin-top: 20px;
+#total {
+    background: #8b5cf630;
+    color: #c4b5fd;
+    border: 1px solid #8b5cf650;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.workspace h3 {
-    margin-bottom: 12px;
+#history {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
+
+/* Workspace cards */
+
+article {
+    padding: 17px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #211b38, #161629);
+    border: 1px solid #8b5cf640;
+    box-shadow: 0 5px 18px #00000025;
+    overflow-wrap: anywhere;
+    transition: 0.25s;
+}
+
+article:hover {
+    border-color: #a78bfa;
+    box-shadow: 0 6px 20px #8b5cf625;
+}
+
+article h4 {
+    font-size: 17px;
+    color: #f5f3ff;
+    margin-bottom: 5px;
+}
+
+article small {
+    display: block;
+    font-size: 11px;
+    color: #b4aaca;
+}
+
+article p {
+    font-size: 13px;
+    color: #d6d3e7;
+    margin-top: 10px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* Highlight next task */
+
+article .next {
+    background: #10b98115;
+    border-left: 3px solid #34d399;
+    padding: 10px;
+    border-radius: 7px;
+    color: #6ee7b7;
+    font-weight: 600;
+}
+
+/* Continue button */
+
+article .actions button:first-child {
+    background: linear-gradient(120deg, #7c3aed, #a855f7);
+}
+
+/* Restore All button */
+
+article .actions button:last-child {
+    background: #22d3ee15;
+    border: 1px solid #22d3ee55;
+    color: #67e8f9;
+}
+
+/* Empty workspace */
 
 .empty {
     text-align: center;
-    padding: 16px;
+    padding: 22px;
+    color: #b9b5d0;
     background: #ffffff08;
     border: 1px dashed #ffffff30;
     border-radius: 16px;
-    overflow-wrap: anywhere;
-}
-
-.ghost {
-    font-size: 30px;
-    margin-bottom: 8px;
-}
-
-h4 {
-    font-size: 15px;
-}
-
-.empty p {
-    color: #a6a3bd;
-    font-size: 13px;
-    margin-top: 6px;
+    font-size: 14px;
 }
 
 /* Footer */
@@ -412,7 +473,7 @@ footer {
     margin-top: 18px;
 }
 
-/* Animation */
+/* Floating animation */
 
 @keyframes float {
     50% {
@@ -428,6 +489,7 @@ footer {
 
     .card,
     button,
+    article,
     #editor summary {
         transition: none;
     }

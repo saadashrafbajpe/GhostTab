@@ -53,13 +53,15 @@
 
         </div>
 
-        <div id="tabList">Loading tabs...</div>
+        <div id="tabList">
+            Loading tabs...
+        </div>
 
         <p id="selectedCount" role="status"></p>
 
     </section>
 
-    <!-- Save Workspace -->
+    <!-- Workspace creation -->
 
     <details id="editor">
 
@@ -72,8 +74,8 @@
             <label for="name">Workspace Name</label>
 
             <input
-                type="text"
                 id="name"
+                type="text"
                 placeholder="e.g. Learning JavaScript"
                 maxlength="70"
                 required
@@ -90,16 +92,16 @@
             <label for="progress">Current Progress</label>
 
             <input
-                type="text"
                 id="progress"
+                type="text"
                 placeholder="What have you completed?"
             >
 
             <label for="next">Next Task</label>
 
             <input
-                type="text"
                 id="next"
+                type="text"
                 placeholder="What should you do next?"
             >
 
@@ -125,25 +127,19 @@
 
     <p id="saveStatus" role="status"></p>
 
-    <!-- Resume My Brain -->
+    <!-- Resume My Brain Dashboard -->
 
     <section class="workspace">
 
-        <h3>⚡ Resume My Brain</h3>
+        <div class="section-header">
 
-        <div class="empty">
+            <h3>⚡ Resume My Brain</h3>
 
-            <div class="ghost">👻</div>
-
-            <h4 id="latest">
-                No saved workspaces yet
-            </h4>
-
-            <p id="summary">
-                Your ideas deserve a second life.
-            </p>
+            <span id="total">0</span>
 
         </div>
+
+        <div id="history"></div>
 
     </section>
 
