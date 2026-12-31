@@ -1,97 +1,223 @@
-const tabCount = document.getElementById("tabCount");
-const tabList = document.getElementById("tabList");
-const selectAll = document.getElementById("selectAll");
-const selectedCount = document.getElementById("selectedCount");
+const $ = id => document.getElementById(id);
+
+const list = $("tabList");
+const toggle = $("selectAll");
 
 let tabs = [];
 
-// Get all open tabs
+// Category colours
 
-async function loadTabs() {
+const colors = {
+    Development: "#d8b4fe",
+    Coding: "#fdba74",
+    Learning: "#6ee7b7",
+    Research: "#93c5fd",
+    Entertainment: "#f9a8d4",
+    General: "#cbd5e1",
+    Duplicate: "#fcd34d"
+};
 
-    const allTabs = await chrome.tabs.query({
-        currentWindow: true
-    });
+// Website categories
 
-    tabCount.textContent = allTabs.length;
+const categories = {
+    Development: [
+        "github.com",
+        "stackoverflow.com",
+        "developer.mozilla.org"
+    ],
 
-    // Keep only regular websites
+    Coding: [
+        "leetcode.com",
+        "hackerrank.com",
+        "codechef.com"
+    ],
 
-    tabs = allTabs.filter(tab =>
-        tab.url && /^https?:\/\//i.test(tab.url)
-    );
+    Learning: [
+        "coursera.org",
+        "udemy.com",
+        "khanacademy.org"
+    ],
 
-    tabList.replaceChildren();
+    Research: [
+        "wikipedia.org",
+        "scholar.google.com"
+    ],
 
-    if (tabs.length === 0) {
-        tabList.textContent = "Open a website to get started.";
+    Entertainment: [
+        "youtube.com",
+        "youtu.be",
+        "netflix.com"
+    ]
+};
+
+// Identify website category
+
+function categoryFor(host) {
+
+    for (const [name, sites] of Object.entries(categories)) {
+
+        if (sites.some(site =>
+            host === site || host.endsWith("." + site)
+        )) {
+            return name;
+        }
     }
 
-    // Display each tab
-
-    tabs.forEach((tab, index) => {
-
-        const item = document.createElement("label");
-        item.className = "tab-item";
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = true;
-        checkbox.value = index;
-
-        const title = document.createElement("span");
-        title.textContent = tab.title || tab.url;
-        title.title = tab.url;
-
-        item.append(checkbox, title);
-
-        tabList.appendChild(item);
-
-        checkbox.addEventListener("change", updateSelection);
-
-    });
-
-    updateSelection();
+    return "General";
 }
 
 // Update selected tab count
 
 function updateSelection() {
 
-    const checked = tabList.querySelectorAll("input:checked");
+    const count = list.querySelectorAll("input:checked").length;
 
-    selectedCount.textContent =
-        `${checked.length} of ${tabs.length} web tabs selected`;
+    $("selectedCount").textContent =
+        `${count} of ${tabs.length} web tabs selected`;
 
-    selectAll.textContent =
-        checked.length === tabs.length && tabs.length > 0
+    toggle.disabled = tabs.length === 0;
+
+    toggle.textContent =
+        count && count === tabs.length
             ? "Deselect All"
             : "Select All";
-
-    selectAll.disabled = tabs.length === 0;
 }
 
 // Select or deselect all tabs
 
-selectAll.addEventListener("click", () => {
+toggle.addEventListener("click", () => {
 
-    const checkboxes = tabList.querySelectorAll("input");
+    const select =
+        list.querySelector("input:not(:checked)") !== null;
 
-    const allSelected = Array.from(checkboxes).every(
-        checkbox => checkbox.checked
-    );
-
-    checkboxes.forEach(checkbox => {
-        checkbox.checked = !allSelected;
+    list.querySelectorAll("input").forEach(box => {
+        box.checked = select;
     });
 
     updateSelection();
 });
 
-// Run when the popup opens
+// Retrieve browser tabs
 
-loadTabs().catch(() => {
-    tabCount.textContent = "--";
-    tabList.textContent = "Unable to load tabs. Reload GhostTab.";
-    selectAll.disabled = true;
+async function loadTabs() {
+
+    const all = await chrome.tabs.query({
+        currentWindow: true
+    });
+
+    $("tabCount").textContent = all.length;
+
+    list.replaceChildren();
+
+    // Check permissions
+
+    if (!await chrome.permissions.contains({
+        permissions: ["tabs"]
+    })) {
+
+        list.textContent =
+            "Missing tabs permission. Check manifest.json and reload GhostTab.";
+
+        toggle.disabled = true;
+
+        return;
+    }
+
+    // Filter regular websites
+
+    tabs = all.filter(tab =>
+        /^https?:\/\//i.test(tab.url || "")
+    );
+
+    // Track unique URLs
+
+    const seen = new Set();
+
+    tabs.forEach((tab, index) => {
+
+        const host = new URL(tab.url).hostname;
+
+        // Detect duplicate tabs
+
+        const duplicate = seen.has(tab.url);
+
+        seen.add(tab.url);
+
+        // Create tab row
+
+        const row = document.createElement("label");
+
+        row.className = "tab-item";
+        row.title = tab.url;
+
+        // Create checkbox
+
+        const box = document.createElement("input");
+
+        box.type = "checkbox";
+        box.value = index;
+
+        // Deselect duplicates automatically
+
+        box.checked = !duplicate;
+
+        box.addEventListener("change", updateSelection);
+
+        // Display website title
+
+        const title = document.createElement("span");
+
+        title.textContent = tab.title || host;
+
+        // Display category label
+
+        const badge = document.createElement("small");
+
+        const category = categoryFor(host);
+
+        badge.textContent = duplicate
+            ? "Duplicate"
+            : category;
+
+        badge.style.color = colors[badge.textContent];
+
+        badge.title = category;
+
+        row.append(box, title, badge);
+
+        list.append(row);
+
+    });
+
+    // Count duplicate tabs
+
+    const extra = tabs.length - seen.size;
+
+    const summary = $("webTabCount");
+
+    if (summary) {
+        summary.textContent =
+            `${tabs.length} web tabs • ${extra} duplicate${extra === 1 ? "" : "s"}`;
+    }
+
+    // Handle empty windows
+
+    if (!tabs.length) {
+        list.textContent =
+            "Open an HTTP or HTTPS website to begin.";
+    }
+
+    updateSelection();
+}
+
+// Run when GhostTab opens
+
+loadTabs().catch(error => {
+
+    console.error("GhostTab:", error);
+
+    list.textContent = "Could not read tabs. Reload GhostTab.";
+
+    toggle.disabled = true;
+
 });
