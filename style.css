@@ -1,0 +1,147 @@
+/* General styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 380px;
+    padding: 24px;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at top right, #351763, transparent 45%),
+        radial-gradient(circle at bottom left, #103447, transparent 40%),
+        #0b0b16;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 38px;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 31px;
+    letter-spacing: -1px;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+.tagline {
+    color: #b9b5d0;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 12px 0 22px;
+}
+
+/* Tab counter card */
+
+.card {
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #7028e4, #c026a5);
+    box-shadow: 0 8px 30px #7c3aed45;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px #a855f755;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5effb4;
+    box-shadow: 0 0 10px #5effb4;
+}
+
+h2 {
+    font-size: 52px;
+    margin-top: 5px;
+}
+
+.card p {
+    color: #f3e8ff;
+    font-size: 15px;
+}
+
+/* Resume My Brain */
+
+.workspace {
+    margin-top: 26px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.empty {
+    text-align: center;
+    padding: 24px;
+    background: #ffffff08;
+    border: 1px dashed #ffffff30;
+    border-radius: 16px;
+}
+
+.ghost {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+h4 {
+    font-size: 15px;
+}
+
+.empty p {
+    color: #a6a3bd;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #7dd3fc;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+/* Floating ghost animation */
+
+@keyframes float {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo {
+        animation: none;
+    }
+}

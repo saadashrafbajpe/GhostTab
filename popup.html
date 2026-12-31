@@ -1,22 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>GhostTab</title>
+    <meta charset="UTF-8">
+    <title>GhostTab</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <header>
-    <h1>
-      <span aria-hidden="true">👻</span>
-      GhostTab
-    </h1>
+    <header>
+        <div class="logo">👻</div>
+        <h1>Ghost<span>Tab</span></h1>
+    </header>
 
-    <p>
-      Save your tabs. Save your thoughts. Resume your work.
+    <p class="tagline">
+        Save your tabs. Save your thoughts.<br>
+        Resume your work.
     </p>
-  </header>
+
+    <section class="card">
+
+        <div class="status">
+            <span class="dot"></span>
+            CURRENT WINDOW
+        </div>
+
+        <h2 id="tabCount">--</h2>
+        <p>Open Tabs</p>
+
+    </section>
+
+    <section class="workspace">
+
+        <h3>⚡ Resume My Brain</h3>
+
+        <div class="empty">
+            <div class="ghost">👻</div>
+
+            <h4>No saved workspaces yet</h4>
+
+            <p>Your ideas deserve a second life.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        🔒 Local storage • No login required
+    </footer>
 
 </body>
+
 </html>
