@@ -78,7 +78,7 @@ function selected() {
 }
 
 
-// Update selected tabs and dropdown
+// Update selection and dropdown
 
 function update() {
 
@@ -118,7 +118,7 @@ function update() {
 }
 
 
-// Select or deselect all tabs
+// Select or deselect all websites
 
 toggle.onclick = () => {
 
@@ -145,8 +145,6 @@ async function loadTabs() {
 
     list.replaceChildren();
 
-    // Verify permissions
-
     if (!await chrome.permissions.contains({
         permissions: ["tabs"]
     })) {
@@ -171,13 +169,13 @@ async function loadTabs() {
 
         const title = tab.title || host;
 
-        // Detect duplicates
+        // Detect duplicate tabs
 
         const duplicate = seen.has(url);
 
         seen.add(url);
 
-        // Website row
+        // Create website row
 
         const row = document.createElement("label");
 
@@ -237,7 +235,7 @@ async function loadTabs() {
 }
 
 
-// Read saved workspaces
+// Retrieve saved workspaces
 
 async function readSaved() {
 
@@ -300,33 +298,237 @@ function safePage(tab) {
 }
 
 
+// Create workspace search bar
+
+const historyBox = el("history");
+
+const search = document.createElement("input");
+
+search.type = "search";
+
+search.placeholder = "Search workspaces, notes or websites";
+
+search.setAttribute(
+    "aria-label",
+    "Search saved workspaces"
+);
+
+search.style.cssText = `
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #594389;
+    border-radius: 12px;
+    background: #19172b;
+    color: white;
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 13px;
+`;
+
+historyBox.before(search);
+
+let savedItems = [];
+
+
+// Live search
+
+search.oninput = () => render(savedItems);
+
+
+// Delete workspace
+
+function deletion(card, workspace) {
+
+    const remove = add(card, "button", "Delete");
+
+    remove.style.cssText = `
+        float: right;
+        background: transparent;
+        color: #fda4af;
+        border: 1px solid #fb718555;
+        border-radius: 8px;
+        padding: 4px 8px;
+    `;
+
+    remove.setAttribute(
+        "aria-label",
+        "Delete " + workspace.name
+    );
+
+    remove.onclick = () => {
+
+        remove.hidden = true;
+
+        // Confirmation panel
+
+        const panel = add(card, "div", "");
+
+        add(
+            panel,
+            "p",
+            "Delete this workspace and its notes? This cannot be undone."
+        );
+
+        const actions = add(panel, "div", "");
+
+        actions.className = "actions";
+
+        const cancel = add(actions, "button", "Cancel");
+
+        const yes = add(actions, "button", "Delete");
+
+        yes.style.cssText = `
+            background: #be123c;
+            color: white;
+        `;
+
+        // Cancel deletion
+
+        cancel.onclick = () => {
+
+            panel.remove();
+
+            remove.hidden = false;
+
+            remove.focus();
+
+        };
+
+        cancel.focus();
+
+        // Confirm deletion
+
+        yes.onclick = async () => {
+
+            if (saving) return;
+
+            saving = true;
+
+            yes.disabled = true;
+
+            cancel.disabled = true;
+
+            try {
+
+                const current = await readSaved();
+
+                // Verify unique workspace ID
+
+                if (
+                    !workspace.id ||
+                    current.filter(item =>
+                        item?.id === workspace.id
+                    ).length !== 1
+                ) {
+
+                    throw new Error(
+                        "Cannot identify this workspace. Reopen GhostTab."
+                    );
+
+                }
+
+                // Keep all other workspaces
+
+                const remaining = current.filter(item =>
+                    item?.id !== workspace.id
+                );
+
+                // Update local storage
+
+                await store.set({
+                    workspaces: remaining
+                });
+
+                render(remaining);
+
+                message.textContent =
+                    "Deleted " + workspace.name;
+
+            } catch (error) {
+
+                message.textContent = error.message;
+
+                yes.disabled = false;
+
+                cancel.disabled = false;
+
+            } finally {
+
+                saving = false;
+
+                update();
+
+            }
+
+        };
+
+    };
+
+}
+
+
 // Resume My Brain dashboard
 
 function render(items) {
 
-    const history = el("history");
+    savedItems = items;
 
-    history.replaceChildren();
+    const query = search.value.trim().toLowerCase();
 
-    el("total").textContent = items.length;
+    // Search workspace information
 
-    // Empty dashboard
+    const matches = items.filter(workspace =>
 
-    if (!items.length) {
+        workspace &&
+        Array.isArray(workspace.tabs) &&
+
+        [
+            workspace.name,
+            workspace.next,
+            workspace.notes,
+            workspace.progress,
+
+            ...workspace.tabs.flatMap(tab => [
+                tab?.title,
+                tab?.url
+            ])
+
+        ].some(value =>
+
+            String(value ?? "")
+                .toLowerCase()
+                .includes(query)
+
+        )
+
+    );
+
+    historyBox.replaceChildren();
+
+    // Update workspace counter
+
+    el("total").textContent = query
+        ? matches.length + " / " + items.length
+        : items.length;
+
+    // Empty search results
+
+    if (!matches.length) {
 
         add(
-            history,
+            historyBox,
             "p",
-            "👻 No saved workspaces yet."
+            query
+                ? "No matching workspaces."
+                : "👻 No saved workspaces yet."
         ).className = "empty";
 
     }
 
-    // Display all workspaces
+    // Display matching workspaces
 
-    for (const w of items) {
-
-        if (!w || !Array.isArray(w.tabs)) continue;
+    for (const w of matches) {
 
         const valid = w.tabs.filter(safePage);
 
@@ -334,13 +536,17 @@ function render(items) {
             valid.find(tab => tab.url === w.start)
             || valid[0];
 
-        // Create workspace card
+        const card = add(historyBox, "article", "");
 
-        const card = add(history, "article", "");
+        // Add delete button
+
+        deletion(card, w);
+
+        // Workspace title
 
         add(card, "h4", w.name);
 
-        // Display time and date
+        // Date and time
 
         add(
             card,
@@ -348,7 +554,7 @@ function render(items) {
             new Date(w.time).toLocaleString()
         );
 
-        // Display next task
+        // Next task
 
         if (w.next) {
 
@@ -360,7 +566,7 @@ function render(items) {
 
         }
 
-        // Display progress
+        // Progress
 
         if (w.progress) {
 
@@ -368,7 +574,7 @@ function render(items) {
 
         }
 
-        // Display personal notes
+        // Personal notes
 
         if (w.notes) {
 
@@ -376,7 +582,7 @@ function render(items) {
 
         }
 
-        // Check for valid websites
+        // Check valid websites
 
         if (!first) {
 
@@ -386,7 +592,7 @@ function render(items) {
 
         }
 
-        // Display continuation website
+        // Continuation page
 
         add(
             card,
@@ -414,11 +620,11 @@ function render(items) {
 
         const feedback = add(card, "small", "");
 
-        // Open continuation website
+        // Continue working
 
         one.onclick = () => openTabs([first], true);
 
-        // Restore complete workspace
+        // Restore entire workspace
 
         all.onclick = () => openTabs(valid, false);
 
@@ -427,6 +633,7 @@ function render(items) {
         async function openTabs(pagesToOpen, active) {
 
             one.disabled = true;
+
             all.disabled = true;
 
             let opened = 0;
@@ -456,6 +663,7 @@ function render(items) {
             } finally {
 
                 one.disabled = false;
+
                 all.disabled = false;
 
             }
@@ -551,17 +759,17 @@ form.onsubmit = async event => {
 
         };
 
-        // Retrieve existing data
+        // Retrieve existing workspaces
 
         const old = await readSaved();
 
-        // Save workspace
+        // Save new workspace
 
         await store.set({
             workspaces: [item, ...old]
         });
 
-        // Verify saved information
+        // Verify saved data
 
         const saved = await readSaved();
 
@@ -575,7 +783,9 @@ form.onsubmit = async event => {
 
         }
 
-        // Refresh dashboard
+        // Clear search and refresh dashboard
+
+        search.value = "";
 
         render(saved);
 
