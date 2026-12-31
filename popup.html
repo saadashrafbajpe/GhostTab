@@ -1,64 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>GhostTab</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <title>GhostTab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <div class="logo" aria-hidden="true">👻</div>
-    <h1>Ghost<span>Tab</span></h1>
-  </header>
-  <p class="tagline">Save your tabs. Save your thoughts.<br>Resume your work.</p>
 
-  <section class="card">
-    <div class="status"><span class="dot"></span>CURRENT WINDOW</div>
-    <h2 id="tabCount">--</h2>
-    <p>Open Tabs</p>
-    <p id="webTabCount"></p>
-  </section>
+    <header>
+        <div class="logo">👻</div>
+        <h1>Ghost<span>Tab</span></h1>
+    </header>
 
-  <section class="tabs-section">
-    <div class="section-header">
-      <h3>📑 Your Tabs</h3>
-      <button id="selectAll" disabled>Select All</button>
-    </div>
-    <div id="tabList">Loading tabs…</div>
-    <p id="selectedCount" role="status"></p>
-  </section>
+    <p class="tagline">
+        Save your tabs. Save your thoughts.<br>
+        Resume your work.
+    </p>
 
-  <details id="editor">
-    <summary>＋ Save Workspace</summary>
-    <form id="saveForm">
-      <h3>💭 Capture Your Thoughts</h3>
-      <label for="name">Workspace name</label>
-      <input id="name" required maxlength="70" placeholder="e.g. Learning JavaScript">
-      <label for="notes">Personal notes</label>
-      <textarea id="notes" rows="3" placeholder="What were you thinking?"></textarea>
-      <label for="progress">Current progress</label>
-      <input id="progress" placeholder="What have you completed?">
-      <label for="next">Next task</label>
-      <input id="next" placeholder="What should you do next?">
-      <label for="start">Continue from</label>
-      <select id="start" required></select>
-      <div class="actions">
-        <button type="button" id="cancel">Cancel</button>
-        <button type="submit" id="saveButton" disabled>Save 💾</button>
-      </div>
-    </form>
-  </details>
-  <p id="saveStatus" role="status"></p>
+    <!-- Tab Statistics -->
 
-  <section class="workspace">
-    <h3>⚡ Resume My Brain</h3>
-    <div class="empty">
-      <div class="ghost" aria-hidden="true">👻</div>
-      <h4 id="latest">No saved workspaces yet</h4>
-      <p id="summary">Your ideas deserve a second life.</p>
-    </div>
-  </section>
-  <footer>🔒 Local storage • No login required</footer>
+    <section class="card">
+
+        <div class="status">
+            <span class="dot"></span>
+            CURRENT WINDOW
+        </div>
+
+        <h2 id="tabCount">--</h2>
+
+        <p>Open Tabs</p>
+
+        <p id="webTabCount"></p>
+
+    </section>
+
+    <!-- Browser Tabs -->
+
+    <section class="tabs-section">
+
+        <div class="section-header">
+
+            <h3>📑 Your Tabs</h3>
+
+            <button id="selectAll" disabled>
+                Select All
+            </button>
+
+        </div>
+
+        <div id="tabList">
+            Loading tabs...
+        </div>
+
+        <p id="selectedCount" role="status"></p>
+
+    </section>
+
+    <!-- Save Workspace -->
+
+    <details id="editor">
+
+        <summary>＋ Save Workspace</summary>
+
+        <form id="saveForm">
+
+            <h3>💭 Capture Your Thoughts</h3>
+
+            <label for="name">Workspace Name</label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="e.g. Learning JavaScript"
+                maxlength="70"
+                required
+            >
+
+            <label for="notes">Personal Notes</label>
+
+            <textarea
+                id="notes"
+                placeholder="What were you thinking?"
+                rows="3"
+            ></textarea>
+
+            <label for="progress">Current Progress</label>
+
+            <input
+                id="progress"
+                type="text"
+                placeholder="What have you completed?"
+            >
+
+            <label for="next">Next Task</label>
+
+            <input
+                id="next"
+                type="text"
+                placeholder="What should you do next?"
+            >
+
+            <label for="start">Continue From</label>
+
+            <select id="start" required></select>
+
+            <div class="actions">
+
+                <button type="button" id="cancel">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveButton" disabled>
+                    Save 💾
+                </button>
+
+            </div>
+
+        </form>
+
+    </details>
+
+    <p id="saveStatus" role="status"></p>
+
+    <!-- Resume My Brain -->
+
+    <section class="workspace">
+
+        <h3>⚡ Resume My Brain</h3>
+
+        <div class="empty">
+
+            <div class="ghost">👻</div>
+
+            <h4 id="latest">
+                No saved workspaces yet
+            </h4>
+
+            <p id="summary">
+                Your ideas deserve a second life.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        🔒 Local storage • No login required
+    </footer>
+
 </body>
+
 </html>
