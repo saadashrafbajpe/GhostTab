@@ -89,14 +89,116 @@ h2 {
     font-size: 15px;
 }
 
+/* Tabs section */
+
+.tabs-section {
+    margin-top: 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+#selectAll {
+    background: #22d3ee18;
+    color: #67e8f9;
+    border: 1px solid #22d3ee40;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#selectAll:hover {
+    background: #22d3ee;
+    color: #08111f;
+}
+
+#selectAll:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Individual tabs */
+
+#tabList {
+    max-height: 165px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-item:hover {
+    background: #8b5cf622;
+    border-color: #8b5cf6;
+}
+
+.tab-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: #a78bfa;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tab-item span {
+    font-size: 13px;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#selectedCount {
+    color: #5eead4;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 /* Resume My Brain */
 
 .workspace {
     margin-top: 26px;
 }
 
-h3 {
-    font-size: 18px;
+.workspace h3 {
     margin-bottom: 14px;
 }
 
@@ -132,7 +234,7 @@ footer {
     margin-top: 22px;
 }
 
-/* Floating ghost animation */
+/* Floating animation */
 
 @keyframes float {
     50% {

@@ -3,6 +3,9 @@
   "name": "GhostTab",
   "version": "1.0.0",
   "description": "Save your tabs. Save your thoughts. Resume your work.",
+  "permissions": [
+    "tabs"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "GhostTab"
