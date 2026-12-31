@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="GhostTab helps you save browser tabs, preserve your thoughts and resume interrupted work.">
+
+    <title>GhostTab — Save Your Tabs. Save Your Thoughts.</title>
+
+    <link rel="icon" href="icon.png">
+
+    <style>
+
+        /* General styling */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #090912;
+            --purple: #a78bfa;
+            --cyan: #5eead4;
+            --pink: #f472b6;
+            --text: #f8fafc;
+            --muted: #aaa7c2;
+            --border: #ffffff15;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        ::selection {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* Background effects */
+
+        .glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: -1;
+            animation: drift 12s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: #8b5cf6;
+            top: -180px;
+            right: -100px;
+        }
+
+        .glow-two {
+            background: #0891b2;
+            bottom: -250px;
+            left: -180px;
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(40px, 70px);
+            }
+        }
+
+        /* Navigation */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #090912df;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 78px;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand img {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+        }
+
+        .brand span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .github {
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: #ffffff08;
+            border: 1px solid #ffffff25;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .github:hover {
+            background: #8b5cf625;
+            border-color: #a78bfa;
+        }
+
+        /* Hero */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 55px;
+            min-height: 650px;
+            padding: 85px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 30px;
+            padding: 7px 15px;
+            color: #c4b5fd;
+            background: #8b5cf615;
+            border: 1px solid #8b5cf640;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 12px #34d399;
+        }
+
+        h1 {
+            font-size: clamp(44px, 5vw, 72px);
+            line-height: 1.09;
+            letter-spacing: -3px;
+            font-weight: 800;
+        }
+
+        .gradient {
+            background: linear-gradient(
+                100deg,
+                #a78bfa,
+                #e879f9,
+                #f472b6
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .cyan {
+            color: var(--cyan);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 530px;
+            margin: 25px 0 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 15px 23px;
+            border-radius: 13px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .primary {
+            background: linear-gradient(
+                110deg,
+                #8b5cf6,
+                #c026d3
+            );
+
+            color: white;
+            box-shadow: 0 8px 28px #8b5cf640;
+        }
+
+        .primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 38px #a855f770;
+        }
+
+        .secondary {
+            background: #ffffff08;
+            border: 1px solid #ffffff25;
+        }
+
+        .secondary:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .trust {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #a6a3bd;
+        }
+
+        .trust span {
+            color: var(--cyan);
+        }
+
+        /* Interactive product preview */
+
+        .demo-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .demo-wrap::before {
+            content: "";
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            top: 8%;
+            background: #7c3aed40;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        .demo {
+            width: 100%;
+            max-width: 365px;
+            background: linear-gradient(150deg, #201637, #0d0d1b);
+            border: 1px solid #a78bfa55;
+            border-radius: 25px;
+            padding: 22px;
+            box-shadow: 0 25px 80px #00000060;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .demo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .demo-header .brand {
+            font-size: 22px;
+        }
+
+        .demo-header .brand img {
+            width: 36px;
+            height: 36px;
+        }
+
+        .demo-tag {
+            color: #5eead4;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .demo-stats {
+            background: linear-gradient(
+                120deg,
+                #7028e4,
+                #c026a5
+            );
+
+            padding: 19px;
+            border-radius: 17px;
+            margin-bottom: 18px;
+        }
+
+        .demo-stats small {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .demo-stats h2 {
+            font-size: 42px;
+            line-height: 1.3;
+        }
+
+        .demo-stats p {
+            font-size: 13px;
+        }
+
+        .demo h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .demo-tab {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #ffffff08;
+            border: 1px solid #ffffff15;
+            padding: 11px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .demo-tab input {
+            accent-color: #a78bfa;
+        }
+
+        .demo-tab small {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .demo-count {
+            font-size: 12px;
+            color: var(--cyan);
+            margin: 12px 0;
+        }
+
+        .demo-save {
+            padding: 12px;
+            width: 100%;
+            border: none;
+            color: #082f49;
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(110deg, #67e8f9, #5eead4);
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .demo-save:hover {
+            box-shadow: 0 0 20px #5eead450;
+        }
+
+        .demo-save:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .demo-note {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #ffffff04;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 32px 10px;
+        }
+
+        .stat {
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat:last-child {
+            border: none;
+        }
+
+        .stat h2 {
+            color: var(--purple);
+            font-size: 30px;
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* General sections */
+
+        .section {
+            padding: 100px 0 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: clamp(32px, 4vw, 46px);
+            letter-spacing: -1.5px;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 15px auto;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* Features */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 27px;
+            border: 1px solid var(--border);
+            background: linear-gradient(
+                140deg,
+                #1b172e,
+                #10101d
+            );
+
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf680;
+            box-shadow: 0 15px 40px #7c3aed15;
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            background: #8b5cf620;
+            border: 1px solid #8b5cf630;
+            border-radius: 15px;
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .feature h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Screenshots */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .gallery-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gallery-btn {
+            display: block;
+            text-align: left;
+            padding: 21px;
+            background: #ffffff04;
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: 0.25s;
+        }
+
+        .gallery-btn:hover,
+        .gallery-btn.active {
+            background: #8b5cf615;
+            border-color: #a78bfa80;
+        }
+
+        .gallery-btn.active {
+            box-shadow: inset 4px 0 #a78bfa;
+        }
+
+        .gallery-btn strong {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .gallery-btn span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .screenshot-frame {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(
+                145deg,
+                #35176380,
+                #10344755
+            );
+
+            border-radius: 25px;
+            border: 1px solid #8b5cf640;
+            min-height: 420px;
+        }
+
+        .screenshot-frame img {
+            width: 100%;
+            max-width: 365px;
+            border-radius: 13px;
+            box-shadow: 0 18px 55px #00000065;
+        }
+
+        /* Resume My Brain */
+
+        .resume-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+            background: linear-gradient(
+                120deg,
+                #26164b,
+                #12132b
+            );
+
+            border: 1px solid #8b5cf650;
+            border-radius: 26px;
+            padding: 50px;
+        }
+
+        .resume-box h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .resume-box p {
+            color: #c4bedc;
+        }
+
+        .resume-card {
+            background: #100f20;
+            border: 1px solid #8b5cf650;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .resume-card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .resume-card p {
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .resume-card .next {
+            background: #10b98118;
+            border-left: 3px solid #34d399;
+            color: #6ee7b7;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Installation */
+
+        .steps {
+            max-width: 790px;
+            margin: auto;
+            display: grid;
+            gap: 16px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: #ffffff05;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .number {
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #c026d3
+            );
+
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            margin-bottom: 6px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        code {
+            color: var(--cyan);
+            background: #22d3ee12;
+            padding: 3px 8px;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .download-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Privacy */
+
+        .privacy {
+            text-align: center;
+            margin-top: 100px;
+            border-radius: 24px;
+            padding: 45px 25px;
+            background: linear-gradient(
+                120deg,
+                #10b98112,
+                #0891b215
+            );
+
+            border: 1px solid #34d39935;
+        }
+
+        .privacy h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .privacy p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* Final call to action */
+
+        .final {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .final img {
+            width: 90px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .final h2 {
+            font-size: clamp(34px, 4vw, 49px);
+            margin: 18px 0;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
+
+        .final p {
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .final .buttons {
+            justify-content: center;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--purple);
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 65px 0;
+            }
+
+            .hero-description {
+                margin: 24px auto;
+            }
+
+            .buttons,
+            .trust {
+                justify-content: center;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery,
+            .resume-box {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .resume-box {
+                padding: 30px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .stat {
+                border: none;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .brand img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .github {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 44px;
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .section {
+                padding-top: 70px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .trust {
+                gap: 10px;
+            }
+
+            .resume-box {
+                padding: 22px;
+            }
+
+            .resume-box h2 {
+                font-size: 30px;
+            }
+
+            .screenshot-frame {
+                padding: 15px;
+                min-height: 250px;
+            }
+
+            .footer-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background effects -->
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="container navbar">
+
+            <a href="#home" class="brand">
+
+                <img src="icon.png" alt="">
+
+                <div>Ghost<span>Tab</span></div>
+
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#features">Features</a>
+
+                <a href="#preview">Preview</a>
+
+                <a href="#install">Installation</a>
+
+                <a href="#privacy">Privacy</a>
+
+            </div>
+
+            <a
+                class="github"
+                href="https://github.com/saadashrafbajpe/GhostTab"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub ↗
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero -->
+
+        <section class="hero" id="home">
+
+            <div>
+
+                <div class="badge">
+
+                    <span class="dot"></span>
+
+                    Free Chrome Extension • v1.0.4
+
+                </div>
+
+                <h1>
+                    Save your tabs.<br>
+
+                    <span class="gradient">
+                        Save your thoughts.
+                    </span>
+
+                    <br>
+
+                    <span class="cyan">
+                        Resume your work.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+
+                    Turn scattered browser tabs into organised
+                    workspaces. Save your progress, capture your
+                    thoughts and pick up exactly where you left off.
+
+                </p>
+
+                <div class="buttons">
+
+                    <a class="btn primary" href="#install">
+                        ↓ Get GhostTab
+                    </a>
+
+                    <a class="btn secondary" href="#preview">
+                        Explore Features →
+                    </a>
+
+                </div>
+
+                <div class="trust">
+
+                    <div><span>✓</span> Free to use</div>
+
+                    <div><span>✓</span> No login</div>
+
+                    <div><span>✓</span> Local storage</div>
+
+                </div>
+
+            </div>
+
+            <!-- Interactive demo -->
+
+            <div class="demo-wrap">
+
+                <div class="demo">
+
+                    <div class="demo-header">
+
+                        <div class="brand">
+
+                            <img src="icon.png" alt="">
+
+                            <div>Ghost<span>Tab</span></div>
+
+                        </div>
+
+                        <div class="demo-tag">
+                            DEMO
+                        </div>
+
+                    </div>
+
+                    <div class="demo-stats">
+
+                        <small>● CURRENT WINDOW</small>
+
+                        <h2>4</h2>
+
+                        <p>Open Tabs</p>
+
+                    </div>
+
+                    <h3>📑 Your Tabs</h3>
+
+                    <label class="demo-tab">
+
+                        <span>
+                            <input type="checkbox" checked>
+                            GitHub
+                        </span>
+
+                        <small style="color:#d8b4fe">
+                            Development
+                        </small>
+
+                    </label>
+
+                    <label class="demo-tab">
+
+                        <span>
+                            <input type="checkbox" checked>
+                            YouTube
+                        </span>
+
+                        <small style="color:#f9a8d4">
+                            Entertainment
+                        </small>
+
+                    </label>
+
+                    <label class="demo-tab">
+
+                        <span>
+                            <input type="checkbox" checked>
+                            LeetCode
+                        </span>
+
+                        <small style="color:#fdba74">
+                            Coding
+                        </small>
+
+                    </label>
+
+                    <label class="demo-tab">
+
+                        <span>
+                            <input type="checkbox">
+                            GitHub
+                        </span>
+
+                        <small style="color:#fcd34d">
+                            Duplicate
+                        </small>
+
+                    </label>
+
+                    <p class="demo-count" id="demoCount">
+                        3 of 4 tabs selected
+                    </p>
+
+                    <button class="demo-save" id="demoSave">
+                        ＋ Try Saving a Workspace
+                    </button>
+
+                    <p class="demo-note" id="demoNote" role="status">
+
+                        Interactive preview using sample websites.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Local workspace storage</p>
+            </div>
+
+            <div class="stat">
+                <h2>₹0</h2>
+                <p>Cost to use</p>
+            </div>
+
+            <div class="stat">
+                <h2>2</h2>
+                <p>Chrome permissions</p>
+            </div>
+
+            <div class="stat">
+                <h2>0</h2>
+                <p>Accounts required</p>
+            </div>
+
+        </section>
+
+        <!-- Features -->
+
+        <section class="section" id="features">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    Built for productivity
+                </span>
+
+                <h2>
+                    Your work, <span class="gradient">organised.</span>
+                </h2>
+
+                <p>
+                    Everything you need to manage your browsing
+                    sessions and return to your work with clarity.
+                </p>
+
+            </div>
+
+            <div class="features">
+
+                <article class="feature">
+
+                    <div class="feature-icon">📑</div>
+
+                    <h3>Smart Tab Management</h3>
+
+                    <p>
+                        View open tabs and select the websites
+                        that matter to your current task.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <div class="feature-icon">🎨</div>
+
+                    <h3>Auto Categorisation</h3>
+
+                    <p>
+                        Organise websites into development,
+                        learning, coding, research and other categories.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <div class="feature-icon">🔍</div>
+
+                    <h3>Duplicate Detection</h3>
+
+                    <p>
+                        Automatically identify repeated URLs and
+                        exclude unnecessary copies from your workspace.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <div class="feature-icon">💭</div>
+
+                    <h3>Capture Your Thoughts</h3>
+
+                    <p>
+                        Record personal notes, current progress
+                        and your next task before taking a break.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <h3>Resume My Brain</h3>
+
+                    <p>
+                        Continue from your preferred website or
+                        restore an entire saved browsing session.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <div class="feature-icon">🗂️</div>
+
+                    <h3>Searchable History</h3>
+
+                    <p>
+                        Find previous workspaces using names,
+                        website titles, notes, URLs and tasks.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Screenshot gallery -->
+
+        <section class="section" id="preview">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    Product walkthrough
+                </span>
+
+                <h2>
+                    See GhostTab <span class="gradient">in action.</span>
+                </h2>
+
+                <p>
+                    Explore the actual extension by selecting
+                    a feature below.
+                </p>
+
+            </div>
+
+            <div class="gallery">
+
+                <div class="gallery-buttons">
+
+                    <button
+                        class="gallery-btn active"
+                        data-image="home"
+                        aria-pressed="true"
+                    >
+
+                        <strong>01. Manage your tabs</strong>
+
+                        <span>
+                            View open websites and select
+                            the ones worth saving.
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="gallery-btn"
+                        data-image="duplicates"
+                        aria-pressed="false"
+                    >
+
+                        <strong>02. Remove duplicate selections</strong>
+
+                        <span>
+                            Automatically identify repeated
+                            websites and reduce clutter.
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="gallery-btn"
+                        data-image="workspace"
+                        aria-pressed="false"
+                    >
+
+                        <strong>03. Save your thoughts</strong>
+
+                        <span>
+                            Create a workspace with your
+                            notes, progress and next task.
+                        </span>
+
+                    </button>
+
+                    <button
+                        class="gallery-btn"
+                        data-image="dashboard"
+                        aria-pressed="false"
+                    >
+
+                        <strong>04. Resume your work</strong>
+
+                        <span>
+                            Search previous sessions and
+                            return to your saved websites.
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <div class="screenshot-frame">
+
+                    <img
+                        id="previewImage"
+                        src="screenshots/home.png"
+                        alt="GhostTab home interface"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Resume My Brain -->
+
+        <section class="section">
+
+            <div class="resume-box">
+
+                <div>
+
+                    <span class="eyebrow">
+                        Resume My Brain
+                    </span>
+
+                    <h2>
+                        Remember why
+                        <span class="gradient">
+                            you opened those tabs.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Returning to a project can be difficult
+                        when you have forgotten where you stopped.
+                        GhostTab keeps your notes, progress and
+                        next action together with your websites.
+                    </p>
+
+                </div>
+
+                <div class="resume-card">
+
+                    <h3>👻 JavaScript Learning</h3>
+
+                    <p class="next">
+                        <strong>Next:</strong>
+                        Build a weather application
+                    </p>
+
+                    <p>
+                        <strong>Progress:</strong>
+                        Completed arrays and functions
+                    </p>
+
+                    <p>
+                        <strong>Notes:</strong>
+                        Revise asynchronous programming
+                    </p>
+
+                    <p>
+                        <strong>Continue from:</strong>
+                        GitHub
+                    </p>
+
+                    <a class="btn primary" href="#install">
+
+                        Get GhostTab →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Installation -->
+
+        <section class="section" id="install">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    Get started
+                </span>
+
+                <h2>
+                    Install in <span class="gradient">four steps.</span>
+                </h2>
+
+                <p>
+                    No programming experience or additional
+                    software required. You only need desktop Chrome.
+                </p>
+
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <div class="number">1</div>
+
+                    <div>
+
+                        <h3>Download GhostTab</h3>
+
+                        <p>
+                            Download the project using the
+                            button below and extract the ZIP file.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="number">2</div>
+
+                    <div>
+
+                        <h3>Open Chrome Extensions</h3>
+
+                        <p>
+                            Enter <code>chrome://extensions/</code>
+                            in your Chrome address bar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="number">3</div>
+
+                    <div>
+
+                        <h3>Enable Developer Mode</h3>
+
+                        <p>
+                            Turn on Developer mode in the
+                            top-right corner of the extensions page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="number">4</div>
+
+                    <div>
+
+                        <h3>Load and pin GhostTab</h3>
+
+                        <p>
+                            Click Load unpacked and select the
+                            extracted folder containing manifest.json.
+                            Pin GhostTab to your toolbar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="download-area">
+
+                <a
+                    class="btn primary"
+                    href="https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip"
+                >
+                    ↓ Download GhostTab
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Privacy -->
+
+        <section class="privacy" id="privacy">
+
+            <span class="eyebrow">Privacy matters</span>
+
+            <h2>🔒 Your work stays on your device.</h2>
+
+            <p>
+                GhostTab stores workspace information locally
+                using Chrome Storage. The extension requires
+                no account, external database, analytics service
+                or paid API.
+            </p>
+
+        </section>
+
+        <!-- Final call to action -->
+
+        <section class="final">
+
+            <img src="icon.png" alt="GhostTab mascot">
+
+            <h2>
+                Ready to <span class="gradient">resume smarter?</span>
+            </h2>
+
+            <p>
+                Keep your websites, thoughts and next steps together.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    class="btn primary"
+                    href="https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip"
+                >
+                    ↓ Download Extension
+                </a>
+
+                <a
+                    class="btn secondary"
+                    href="https://github.com/saadashrafbajpe/GhostTab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Source Code ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div class="brand">
+
+                <img src="icon.png" alt="">
+
+                <div>Ghost<span>Tab</span></div>
+
+            </div>
+
+            <p>
+                Built by
+                <a
+                    href="https://github.com/saadashrafbajpe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Saad Ashraf Bajpe
+                </a>
+            </p>
+
+            <p>SOSC Open Innovation Challenge</p>
+
+        </div>
+
+    </footer>
+
+    <script>
+
+        // Interactive sample tab selection
+
+        const boxes = document.querySelectorAll(".demo-tab input");
+
+        const count = document.getElementById("demoCount");
+
+        const saveButton = document.getElementById("demoSave");
+
+        const note = document.getElementById("demoNote");
+
+        function updateDemo() {
+
+            const selected = document.querySelectorAll(
+                ".demo-tab input:checked"
+            ).length;
+
+            count.textContent =
+                `${selected} of ${boxes.length} tabs selected`;
+
+            saveButton.disabled = selected === 0;
+
+            saveButton.textContent = "＋ Try Saving a Workspace";
+
+            note.textContent =
+                "Interactive preview using sample websites.";
+
+        }
+
+        boxes.forEach(box => {
+
+            box.addEventListener("change", updateDemo);
+
+        });
+
+        saveButton.addEventListener("click", () => {
+
+            const selected = document.querySelectorAll(
+                ".demo-tab input:checked"
+            ).length;
+
+            saveButton.textContent = "✓ Demo Workspace Saved";
+
+            note.textContent =
+                `Preview only: ${selected} sample tabs selected. Install GhostTab to save real tabs.`;
+
+        });
+
+        // Interactive screenshot gallery
+
+        const galleryButtons =
+            document.querySelectorAll(".gallery-btn");
+
+        const preview =
+            document.getElementById("previewImage");
+
+        galleryButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                galleryButtons.forEach(item => {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute("aria-pressed", "false");
+
+                });
+
+                button.classList.add("active");
+
+                button.setAttribute("aria-pressed", "true");
+
+                preview.src =
+                    "screenshots/" + button.dataset.image + ".png";
+
+                preview.alt =
+                    button.querySelector("strong").textContent;
+
+            });
+
+        });
+
+        updateDemo();
+
+    </script>
+
+</body>
+
+</html>
