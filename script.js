@@ -1,33 +1,22 @@
-// Get HTML elements
+// HTML elements
 
-const byId = id => document.getElementById(id);
+const el = id => document.getElementById(id);
 
-const list = byId("tabList");
-const toggle = byId("selectAll");
-const form = byId("saveForm");
-const start = byId("start");
-const statusLine = byId("saveStatus");
+const list = el("tabList");
+const toggle = el("selectAll");
+const form = el("saveForm");
+const start = el("start");
+const message = el("saveStatus");
 
-let tabs = [];
+const store = chrome.storage?.local;
+
+let pages = [];
 let saving = false;
-
-
-// Category colours
-
-const colors = {
-    Development: "#d8b4fe",
-    Coding: "#fdba74",
-    Learning: "#6ee7b7",
-    Research: "#93c5fd",
-    Entertainment: "#f9a8d4",
-    General: "#cbd5e1",
-    Duplicate: "#fcd34d"
-};
 
 
 // Website categories
 
-const categories = {
+const groups = {
 
     Development: [
         "github.com",
@@ -57,14 +46,15 @@ const categories = {
         "youtu.be",
         "netflix.com"
     ]
+
 };
 
 
 // Identify website category
 
-function categoryFor(host) {
+function category(host) {
 
-    for (const [name, sites] of Object.entries(categories)) {
+    for (const [name, sites] of Object.entries(groups)) {
 
         if (sites.some(site =>
             host === site || host.endsWith("." + site)
@@ -78,64 +68,69 @@ function categoryFor(host) {
 }
 
 
-// Check storage availability
+// Return selected websites
 
-function storageReady() {
+function selected() {
 
-    if (!chrome.storage?.local) {
+    return pages.filter(page => page.box.checked);
 
-        statusLine.textContent =
-            "Storage permission missing. Reload GhostTab.";
-
-        byId("saveButton").disabled = true;
-
-        return false;
-    }
-
-    return true;
 }
 
 
-// Update selected tab count
+// Update selection and dropdown
 
-function updateSelection() {
+function update() {
 
-    const count = list.querySelectorAll("input:checked").length;
+    const chosen = selected();
 
-    byId("selectedCount").textContent =
-        `${count} of ${tabs.length} web tabs selected`;
+    const count = chosen.length;
 
-    toggle.disabled = tabs.length === 0;
+    el("selectedCount").textContent =
+        `${count} of ${pages.length} web tabs selected`;
+
+    toggle.disabled = !pages.length;
 
     toggle.textContent =
-        count === tabs.length && count > 0
+        count && count === pages.length
             ? "Deselect All"
             : "Select All";
 
-    if (byId("editor").open) {
-        refreshChoices();
+    const previous = start.value;
+
+    start.replaceChildren();
+
+    for (const page of chosen) {
+
+        start.add(new Option(page.title, page.url));
+
     }
+
+    if (chosen.some(page => page.url === previous)) {
+        start.value = previous;
+    }
+
+    el("saveButton").disabled =
+        saving || !store || !count;
 
 }
 
 
-// Select or deselect all tabs
+// Select or deselect all websites
 
-toggle.addEventListener("click", () => {
+toggle.onclick = () => {
 
-    const select =
-        list.querySelector("input:not(:checked)") !== null;
+    const check = pages.some(page => !page.box.checked);
 
-    list.querySelectorAll("input").forEach(box => {
-        box.checked = select;
+    pages.forEach(page => {
+        page.box.checked = check;
     });
 
-    updateSelection();
+    update();
 
-});
+};
 
 
-// Load browser tabs
+// Retrieve browser tabs
 
 async function loadTabs() {
 
@@ -143,17 +138,15 @@ async function loadTabs() {
         currentWindow: true
     });
 
-    byId("tabCount").textContent = all.length;
+    el("tabCount").textContent = all.length;
 
     list.replaceChildren();
 
-    // Verify tab permission
+    // Verify tab permissions
 
-    const permission = await chrome.permissions.contains({
+    if (!await chrome.permissions.contains({
         permissions: ["tabs"]
-    });
-
-    if (!permission) {
+    })) {
 
         list.textContent =
             "Missing tabs permission. Reload GhostTab.";
@@ -163,181 +156,167 @@ async function loadTabs() {
         return;
     }
 
-    // Keep regular websites
-
-    tabs = all.filter(tab =>
-        /^https?:\/\//i.test(tab.url || "")
-    );
-
-    // Track unique URLs
-
     const seen = new Set();
 
-    tabs.forEach((tab, index) => {
+    for (const tab of all) {
 
-        const host = new URL(tab.url).hostname;
+        const url = tab.url;
 
-        const duplicate = seen.has(tab.url);
+        // Ignore internal Chrome pages
 
-        seen.add(tab.url);
+        if (!/^https?:\/\//i.test(url)) continue;
+
+        const host = new URL(url).hostname;
+
+        const title = tab.title || host;
+
+        // Detect duplicate URLs
+
+        const duplicate = seen.has(url);
+
+        seen.add(url);
 
         // Create website row
 
         const row = document.createElement("label");
 
-        row.className = "tab-item";
-        row.title = tab.url;
+        row.title = url;
 
         // Create checkbox
 
         const box = document.createElement("input");
 
         box.type = "checkbox";
-        box.value = index;
+
         box.checked = !duplicate;
 
-        box.addEventListener("change", updateSelection);
+        box.onchange = update;
 
-        // Display website title
+        // Website title
 
-        const title = document.createElement("span");
+        const text = document.createElement("span");
 
-        title.textContent = tab.title || host;
+        text.textContent = title;
 
-        // Display category
+        // Category badge
 
         const badge = document.createElement("small");
 
-        const category = categoryFor(host);
+        badge.textContent =
+            duplicate ? "Duplicate" : category(host);
 
-        badge.textContent = duplicate
-            ? "Duplicate"
-            : category;
+        badge.className = badge.textContent;
 
-        badge.style.color = colors[badge.textContent];
-
-        badge.title = category;
-
-        row.append(box, title, badge);
+        row.append(box, text, badge);
 
         list.append(row);
 
-    });
+        pages.push({
+            title,
+            url,
+            box
+        });
 
-    // Calculate duplicates
+    }
 
-    const extra = tabs.length - seen.size;
+    // Calculate duplicate count
 
-    byId("webTabCount").textContent =
-        `${tabs.length} web tabs • ${extra} duplicate${extra === 1 ? "" : "s"}`;
+    const extra = pages.length - seen.size;
 
-    if (!tabs.length) {
+    el("webTabCount").textContent =
+        `${pages.length} web tabs • ${extra} duplicate${extra === 1 ? "" : "s"}`;
+
+    if (!pages.length) {
 
         list.textContent =
-            "Open a website to get started.";
+            "Open an HTTP or HTTPS website first.";
 
     }
 
-    updateSelection();
+    update();
 
 }
 
 
-// Get selected websites
+// Retrieve saved workspaces
 
-function chosenTabs() {
+async function readSaved() {
 
-    const checked = list.querySelectorAll("input:checked");
+    if (!store) {
 
-    return Array.from(checked, box => {
+        throw new Error(
+            "Storage unavailable. Reload GhostTab with storage permission."
+        );
 
-        const tab = tabs[Number(box.value)];
+    }
 
-        return {
-            title: tab.title || tab.url,
-            url: tab.url
-        };
-
+    const { workspaces } = await store.get({
+        workspaces: []
     });
 
-}
+    if (!Array.isArray(workspaces)) {
 
-
-// Update Continue From dropdown
-
-function refreshChoices() {
-
-    if (!storageReady()) return;
-
-    const previous = start.value;
-
-    const pages = chosenTabs();
-
-    start.replaceChildren();
-
-    for (const page of pages) {
-
-        const option = new Option(page.title, page.url);
-
-        start.add(option);
+        throw new Error(
+            "Unexpected workspace format. Data left unchanged."
+        );
 
     }
 
-    if (pages.some(page => page.url === previous)) {
-        start.value = previous;
-    }
-
-    byId("saveButton").disabled =
-        saving || pages.length === 0;
-
-    statusLine.textContent = pages.length
-        ? ""
-        : "Select at least one website.";
+    return workspaces;
 
 }
 
 
-// Open workspace form
+// Display latest saved workspace
 
-byId("editor").addEventListener("toggle", () => {
+function preview(items) {
 
-    if (byId("editor").open) {
-        refreshChoices();
-    }
+    if (!items.length) return;
 
-});
+    el("latest").textContent = items[0].name;
+
+    el("summary").textContent = items[0].next
+        ? "Next: " + items[0].next
+        : "Saved on this device";
+
+}
 
 
 // Cancel workspace creation
 
-byId("cancel").addEventListener("click", () => {
+el("cancel").onclick = () => {
 
     form.reset();
 
-    byId("editor").open = false;
+    el("editor").open = false;
 
-    statusLine.textContent = "";
+    message.textContent = "";
 
-});
+    update();
+
+};
 
 
 // Save workspace
 
-form.addEventListener("submit", async event => {
+form.onsubmit = async event => {
 
     event.preventDefault();
 
-    if (saving || !storageReady()) return;
+    if (saving) return;
 
-    const name = byId("name").value.trim();
+    const name = el("name").value.trim();
 
-    const pages = chosenTabs();
+    const tabs = selected().map(({ title, url }) => ({
+        title,
+        url
+    }));
 
     // Validate workspace name
 
     if (!name) {
 
-        statusLine.textContent =
+        message.textContent =
             "Enter a workspace name.";
 
         return;
@@ -345,151 +324,113 @@ form.addEventListener("submit", async event => {
 
     // Validate selected websites
 
-    if (!pages.length) {
+    if (!tabs.some(tab => tab.url === start.value)) {
 
-        statusLine.textContent =
-            "Select at least one website.";
-
-        return;
-    }
-
-    if (!pages.some(page => page.url === start.value)) {
-
-        refreshChoices();
+        message.textContent =
+            "Select a tab and choose where to continue.";
 
         return;
     }
-
-    // Create workspace object
-
-    const item = {
-
-        id: crypto.randomUUID(),
-
-        time: Date.now(),
-
-        name: name,
-
-        notes: byId("notes").value.trim(),
-
-        progress: byId("progress").value.trim(),
-
-        next: byId("next").value.trim(),
-
-        start: start.value,
-
-        tabs: pages
-
-    };
 
     saving = true;
 
-    byId("saveButton").disabled = true;
+    el("saveButton").disabled = true;
 
-    byId("cancel").disabled = true;
+    el("cancel").disabled = true;
+
+    message.textContent = "Saving...";
 
     try {
 
-        // Retrieve previously saved workspaces
+        // Create workspace
 
-        const data = await chrome.storage.local.get({
-            workspaces: []
+        const item = {
+
+            id: crypto.randomUUID(),
+
+            time: Date.now(),
+
+            name,
+
+            tabs,
+
+            notes: el("notes").value.trim(),
+
+            progress: el("progress").value.trim(),
+
+            next: el("next").value.trim(),
+
+            start: start.value
+
+        };
+
+        // Retrieve existing workspaces
+
+        const old = await readSaved();
+
+        // Store new workspace
+
+        await store.set({
+            workspaces: [item, ...old]
         });
 
-        const workspaces = data.workspaces;
+        // Verify saved information
 
-        // Add the new workspace
+        const saved = await readSaved();
 
-        workspaces.unshift(item);
+        if (!saved.some(workspace =>
+            workspace?.id === item.id
+        )) {
 
-        // Store workspaces locally
+            throw new Error(
+                "Save could not be verified. Check extension storage."
+            );
 
-        await chrome.storage.local.set({
-            workspaces: workspaces
-        });
+        }
+
+        // Display saved workspace
+
+        preview(saved);
 
         form.reset();
 
-        byId("editor").open = false;
+        el("editor").open = false;
 
-        statusLine.textContent =
-            `✓ Saved ${name} • ${pages.length} tab(s)`;
-
-        showLatest(item);
+        message.textContent =
+            "✓ Saved " + name +
+            " • Total workspaces: " + saved.length;
 
     } catch (error) {
 
-        console.error("Save error:", error);
+        message.textContent = error.message;
 
-        statusLine.textContent =
-            "Unable to save workspace. Check storage permission.";
+        console.error(error);
 
     } finally {
 
         saving = false;
 
-        byId("cancel").disabled = false;
+        el("cancel").disabled = false;
 
-        byId("saveButton").disabled =
-            chosenTabs().length === 0;
-
-    }
-
-});
-
-
-// Display latest workspace
-
-function showLatest(item) {
-
-    if (!item) return;
-
-    byId("latest").textContent = item.name;
-
-    byId("summary").textContent = item.next
-        ? "Next: " + item.next
-        : "Saved on this device";
-
-}
-
-
-// Retrieve latest workspace
-
-async function loadLatest() {
-
-    if (!storageReady()) return;
-
-    try {
-
-        const data = await chrome.storage.local.get({
-            workspaces: []
-        });
-
-        showLatest(data.workspaces[0]);
-
-    } catch (error) {
-
-        console.error("Storage error:", error);
-
-        statusLine.textContent =
-            "Unable to retrieve saved workspaces.";
+        update();
 
     }
 
-}
+};
 
 
 // Start GhostTab
 
 loadTabs().catch(error => {
 
-    console.error("Tab error:", error);
-
-    list.textContent =
-        "Unable to load tabs. Reload GhostTab.";
-
-    toggle.disabled = true;
+    list.textContent = "Tab error: " + error.message;
 
 });
 
-loadLatest();
+readSaved()
+    .then(preview)
+    .catch(error => {
+
+        message.textContent = error.message;
+
+    });

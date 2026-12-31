@@ -49,7 +49,7 @@ h1 span {
     margin: 8px 0 16px;
 }
 
-/* Tab counter */
+/* Statistics card */
 
 .card {
     padding: 18px;
@@ -94,7 +94,6 @@ h2 {
 #webTabCount {
     font-size: 12px;
     margin-top: 5px;
-    color: #f5eaff;
 }
 
 /* Tabs section */
@@ -116,6 +115,7 @@ h3 {
 
 button {
     cursor: pointer;
+    font-family: inherit;
     transition: 0.2s;
 }
 
@@ -139,7 +139,7 @@ button:disabled {
     color: #08111f;
 }
 
-/* Individual website rows */
+/* Website list */
 
 #tabList {
     max-height: 150px;
@@ -149,10 +149,10 @@ button:disabled {
     color: #b9b5d0;
 }
 
-.tab-item {
+#tabList label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     padding: 11px;
     margin-bottom: 7px;
     background: #ffffff08;
@@ -162,12 +162,17 @@ button:disabled {
     transition: 0.2s;
 }
 
-.tab-item:hover {
+#tabList label:has(input:checked) {
+    background: #8b5cf615;
+    border-color: #8b5cf645;
+}
+
+#tabList label:hover {
     background: #8b5cf622;
     border-color: #8b5cf6;
 }
 
-.tab-item input {
+#tabList input {
     width: 16px;
     height: 16px;
     accent-color: #a78bfa;
@@ -175,26 +180,52 @@ button:disabled {
     flex-shrink: 0;
 }
 
-.tab-item span {
+#tabList span {
     flex: 1;
     min-width: 0;
-    font-size: 13px;
     color: #e2e8f0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.tab-item small {
-    font-size: 11px;
+#tabList small {
+    font-size: 10px;
     font-weight: 600;
     flex-shrink: 0;
 }
 
-.tab-item:has(input:checked) {
-    background: #8b5cf615;
-    border-color: #8b5cf645;
+/* Category colours */
+
+.Development {
+    color: #d8b4fe;
 }
+
+.Coding {
+    color: #fdba74;
+}
+
+.Learning {
+    color: #6ee7b7;
+}
+
+.Research {
+    color: #93c5fd;
+}
+
+.Entertainment {
+    color: #f9a8d4;
+}
+
+.General {
+    color: #cbd5e1;
+}
+
+.Duplicate {
+    color: #fcd34d;
+}
+
+/* Selection counter */
 
 #selectedCount {
     color: #5eead4;
@@ -218,7 +249,7 @@ button:disabled {
     background: transparent;
 }
 
-/* Save workspace button */
+/* Save Workspace button */
 
 #editor {
     margin-top: 18px;
@@ -300,7 +331,7 @@ button:disabled {
     color: #9893ae;
 }
 
-/* Save and Cancel buttons */
+/* Form buttons */
 
 .actions {
     display: flex;
@@ -381,7 +412,7 @@ footer {
     margin-top: 18px;
 }
 
-/* Floating ghost animation */
+/* Animation */
 
 @keyframes float {
     50% {
@@ -390,6 +421,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .logo {
         animation: none;
     }
@@ -399,4 +431,5 @@ footer {
     #editor summary {
         transition: none;
     }
+
 }
