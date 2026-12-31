@@ -1,12 +1,11 @@
 const tabCount = document.getElementById("tabCount");
-const webTabCount = document.getElementById("webTabCount");
 const tabList = document.getElementById("tabList");
 const selectAll = document.getElementById("selectAll");
 const selectedCount = document.getElementById("selectedCount");
 
 let tabs = [];
 
-// Get tabs from the current Chrome window
+// Get all open tabs
 
 async function loadTabs() {
 
@@ -16,24 +15,19 @@ async function loadTabs() {
 
     tabCount.textContent = allTabs.length;
 
-    // Only include regular websites
+    // Keep only regular websites
 
     tabs = allTabs.filter(tab =>
         tab.url && /^https?:\/\//i.test(tab.url)
     );
 
-    webTabCount.textContent =
-        `${tabs.length} available for selection`;
-
     tabList.replaceChildren();
-
-    // Handle empty windows
 
     if (tabs.length === 0) {
         tabList.textContent = "Open a website to get started.";
     }
 
-    // Create a row for each website
+    // Display each tab
 
     tabs.forEach((tab, index) => {
 
@@ -60,7 +54,7 @@ async function loadTabs() {
     updateSelection();
 }
 
-// Update the number of selected tabs
+// Update selected tab count
 
 function updateSelection() {
 
@@ -94,21 +88,10 @@ selectAll.addEventListener("click", () => {
     updateSelection();
 });
 
-// Load tabs when GhostTab opens
+// Run when the popup opens
 
-loadTabs().catch(error => {
-
-    console.error("GhostTab error:", error);
-
+loadTabs().catch(() => {
     tabCount.textContent = "--";
-
-    webTabCount.textContent = "";
-
-    tabList.textContent =
-        "Unable to load tabs. Please reload GhostTab.";
-
-    selectedCount.textContent = "";
-
+    tabList.textContent = "Unable to load tabs. Reload GhostTab.";
     selectAll.disabled = true;
-
 });
