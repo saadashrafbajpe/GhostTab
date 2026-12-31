@@ -26,21 +26,31 @@
             CURRENT WINDOW
         </div>
 
-        <h2 id="tabCount">0</h2>
+        <h2 id="tabCount">--</h2>
+
         <p>Open Tabs</p>
+
+        <p id="webTabCount"></p>
 
     </section>
 
     <section class="tabs-section">
 
         <div class="section-header">
+
             <h3>📑 Your Tabs</h3>
-            <button id="selectAll">Deselect All</button>
+
+            <button id="selectAll" disabled>
+                Select All
+            </button>
+
         </div>
 
-        <div id="tabList"></div>
+        <div id="tabList">
+            Loading tabs...
+        </div>
 
-        <p id="selectedCount">0 tabs selected</p>
+        <p id="selectedCount" role="status"></p>
 
     </section>
 
@@ -49,17 +59,19 @@
         <h3>⚡ Resume My Brain</h3>
 
         <div class="empty">
+
             <div class="ghost">👻</div>
 
             <h4>No saved workspaces yet</h4>
 
             <p>Your ideas deserve a second life.</p>
+
         </div>
 
     </section>
 
     <footer>
-        🔒 Local storage • No login required
+        🔒 Private by design • No login required
     </footer>
 
     <script src="script.js"></script>

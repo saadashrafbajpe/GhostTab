@@ -8,7 +8,9 @@
 
 body {
     width: 380px;
-    padding: 24px;
+    max-height: 580px;
+    overflow-y: auto;
+    padding: 20px;
     font-family: "Segoe UI", sans-serif;
     color: white;
 
@@ -27,12 +29,12 @@ header {
 }
 
 .logo {
-    font-size: 38px;
+    font-size: 36px;
     animation: float 3s ease-in-out infinite;
 }
 
 h1 {
-    font-size: 31px;
+    font-size: 30px;
     letter-spacing: -1px;
 }
 
@@ -42,23 +44,23 @@ h1 span {
 
 .tagline {
     color: #b9b5d0;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 12px 0 22px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 16px;
 }
 
 /* Tab counter card */
 
 .card {
-    padding: 22px;
-    border-radius: 20px;
+    padding: 18px;
+    border-radius: 18px;
     background: linear-gradient(120deg, #7028e4, #c026a5);
     box-shadow: 0 8px 30px #7c3aed45;
     transition: 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 10px 35px #a855f755;
 }
 
@@ -80,26 +82,32 @@ h1 span {
 }
 
 h2 {
-    font-size: 52px;
-    margin-top: 5px;
+    font-size: 46px;
+    margin-top: 4px;
 }
 
 .card p {
     color: #f3e8ff;
-    font-size: 15px;
+    font-size: 14px;
+}
+
+#webTabCount {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #f5eaff;
 }
 
 /* Tabs section */
 
 .tabs-section {
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 .section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 h3 {
@@ -118,7 +126,7 @@ h3 {
     transition: 0.2s;
 }
 
-#selectAll:hover {
+#selectAll:hover:not(:disabled) {
     background: #22d3ee;
     color: #08111f;
 }
@@ -128,20 +136,22 @@ h3 {
     cursor: default;
 }
 
-/* Individual tabs */
+/* Website list */
 
 #tabList {
-    max-height: 165px;
+    max-height: 150px;
     overflow-y: auto;
     padding-right: 5px;
+    font-size: 13px;
+    color: #b9b5d0;
 }
 
 .tab-item {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px;
-    margin-bottom: 8px;
+    padding: 11px;
+    margin-bottom: 7px;
     background: #ffffff08;
     border: 1px solid #ffffff12;
     border-radius: 12px;
@@ -163,6 +173,8 @@ h3 {
 }
 
 .tab-item span {
+    flex: 1;
+    min-width: 0;
     font-size: 13px;
     color: #e2e8f0;
     white-space: nowrap;
@@ -170,11 +182,16 @@ h3 {
     text-overflow: ellipsis;
 }
 
+.tab-item:has(input:checked) {
+    background: #8b5cf615;
+    border-color: #8b5cf645;
+}
+
 #selectedCount {
     color: #5eead4;
     font-size: 13px;
     font-weight: 600;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 /* Custom scrollbar */
@@ -195,24 +212,24 @@ h3 {
 /* Resume My Brain */
 
 .workspace {
-    margin-top: 26px;
+    margin-top: 20px;
 }
 
 .workspace h3 {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .empty {
     text-align: center;
-    padding: 24px;
+    padding: 16px;
     background: #ffffff08;
     border: 1px dashed #ffffff30;
     border-radius: 16px;
 }
 
 .ghost {
-    font-size: 34px;
-    margin-bottom: 10px;
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
 h4 {
@@ -231,10 +248,10 @@ footer {
     text-align: center;
     color: #7dd3fc;
     font-size: 12px;
-    margin-top: 22px;
+    margin-top: 18px;
 }
 
-/* Floating animation */
+/* Floating ghost animation */
 
 @keyframes float {
     50% {
@@ -245,5 +262,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     .logo {
         animation: none;
+    }
+
+    .card {
+        transition: none;
     }
 }
