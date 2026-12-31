@@ -1,93 +1,155 @@
 <div align="center">
 
-<img src="./icon.png" width="110" alt="GhostTab Logo">
+<img src="./icon.png" width="120" alt="GhostTab Logo">
 
 # GhostTab
 
 ### Save your tabs. Save your thoughts. Resume your work.
 
-A Chrome extension that helps you organise browsing sessions,
-preserve your thoughts and continue your work from where you stopped.
+A productivity-focused Chrome extension that helps you organise browsing sessions, preserve your thoughts and resume interrupted work.
 
-![Version](https://img.shields.io/badge/Version-1.0.4-8B5CF6?style=for-the-badge)
-![Chrome](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Manifest](https://img.shields.io/badge/Manifest-V3-22D3EE?style=for-the-badge)
+<br>
 
-![Local Storage](https://img.shields.io/badge/Storage-Local-10B981)
-![Login](https://img.shields.io/badge/Login-Not%20Required-EC4899)
-![Status](https://img.shields.io/badge/Status-Working%20Prototype-22C55E)
+[![Live Website](https://img.shields.io/badge/Live_Website-Visit_GhostTab-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://ghosttab-theta.vercel.app/)
+[![Download](https://img.shields.io/badge/Download-Extension-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-24292E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/saadashrafbajpe/GhostTab)
 
+<br>
+
+![Version](https://img.shields.io/badge/Version-1.0.4-8B5CF6)
+![Manifest](https://img.shields.io/badge/Manifest-V3-4285F4)
+![Chrome](https://img.shields.io/badge/Browser-Chrome-34A853)
+![Storage](https://img.shields.io/badge/Storage-Local-06B6D4)
+![Deployment](https://img.shields.io/badge/Deployment-Vercel-black)
+![Status](https://img.shields.io/badge/Status-Working_Prototype-22C55E)
+
+<br>
+
+[Overview](#overview) •
 [Features](#features) •
 [Screenshots](#screenshots) •
 [Installation](#installation) •
-[How to Use](#how-to-use) •
+[Usage](#usage) •
 [Technology Stack](#technology-stack)
 
 </div>
 
 ---
 
-## About GhostTab
+## Overview
 
-GhostTab is a productivity-focused Chrome extension designed to
-help users save browsing sessions along with the context behind
+GhostTab is a Chrome extension designed to help students,
+developers, researchers and everyday internet users manage
+their browsing sessions and preserve the context behind
 their work.
 
-Users can organise selected websites into workspaces, record
-personal thoughts, track their current progress and identify
-what they should do next.
+It allows users to save selected browser tabs as organised
+workspaces, attach personal notes, record their current
+progress and identify their next task.
 
-When they return, the **Resume My Brain** dashboard helps them
-continue their work without having to remember every detail.
+When users return, the **Resume My Brain** dashboard helps
+them continue their work without having to reconstruct
+their previous browsing session.
 
-GhostTab works locally without requiring an account, external
-database, paid API or AI service.
+GhostTab operates locally without requiring user registration,
+an external database, paid APIs or an AI service.
 
 ---
 
-## Problem Statement
+## 🌐 Live Deployment
 
-While studying, programming, researching or completing assignments,
-people frequently open multiple browser tabs.
+Explore the interactive GhostTab website to view the
+application interface, features, screenshots and installation
+instructions.
 
-After taking a break or closing their browser, they often forget:
+### [🚀 Launch GhostTab Website](https://ghosttab-theta.vercel.app/)
 
-- Which websites were important?
-- What were they working on?
-- What had they already completed?
-- What problems had they encountered?
-- What were they planning to do next?
+| Resource | Link |
+|----------|------|
+| Live Website | [Visit Website](https://ghosttab-theta.vercel.app/) |
+| Source Code | [GitHub Repository](https://github.com/saadashrafbajpe/GhostTab) |
+| Extension | [Download GhostTab](https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip) |
+| Deployment Platform | Vercel |
 
-Traditional bookmarks save website links, but users still need
-to remember the purpose behind those links.
+The promotional website is deployed on Vercel and includes
+an interactive demonstration using sample browser tabs.
+
+The actual Chrome extension runs locally after installation
+through Chrome's Load unpacked feature.
+
+---
+
+## ❓ Problem Statement
+
+While studying, programming, researching or completing
+assignments, people frequently open multiple browser tabs.
+
+After closing their browser or taking a break, they often
+struggle to remember:
+
+- Which websites were important.
+- What they were working on.
+- What they had already completed.
+- What problems they encountered.
+- What they planned to do next.
+
+Bookmarks can preserve website links, but the thoughts,
+progress and intentions behind those links are easily lost.
 
 Reconstructing this information takes time, interrupts
 concentration and creates unnecessary mental effort.
 
 ---
 
-## The Solution
+## 💡 Proposed Solution
 
 GhostTab combines browser session management with personal
 work context.
 
-Before taking a break, users can save their selected browser
-tabs alongside information about their current work.
+Before taking a break, users can select relevant browser tabs,
+organise them into a workspace and record important information
+about their current task.
 
-Each saved workspace contains:
+Each workspace contains:
 
 - Workspace name
-- Selected website titles and URLs
+- Selected browser tabs
+- Website titles and URLs
 - Personal notes
 - Current progress
 - Next task
 - Preferred continuation website
 - Creation date and time
 
-When users return, they can review their previous progress and
-either restore the entire workspace or open the specific page
-where they intended to continue.
+When users return, they can review their previous progress
+and either restore the complete workspace or continue from
+a specific website.
+
+---
+
+## 🎯 Objectives
+
+- Reduce browser tab clutter.
+- Improve personal productivity.
+- Organise browsing sessions.
+- Preserve work-related thoughts.
+- Reduce unnecessary duplicate tabs.
+- Provide quick access to previous workspaces.
+- Maintain user privacy through local storage.
+- Reduce the time required to resume interrupted work.
+
+---
+
+## 👥 Target Users
+
+- College students
+- Software developers
+- Researchers
+- Freelancers
+- Content creators
+- Competitive programmers
+- Online learners
+- People who frequently multitask
 
 ---
 
@@ -95,16 +157,16 @@ where they intended to continue.
 
 ### 📑 Smart Tab Management
 
-- Detect open tabs in the current browser window.
+- Automatically detect open browser tabs.
 - Display website titles.
-- Select individual browser tabs.
+- Select individual websites.
 - Select or deselect all available websites.
-- Display the number of selected tabs.
+- Display the current number of open and selected tabs.
 
 ### 🎨 Automatic Website Categorisation
 
-GhostTab automatically identifies websites using domain-based
-classification rules.
+GhostTab automatically categorises websites using
+domain-based classification rules.
 
 | Category | Example Websites |
 |----------|------------------|
@@ -117,51 +179,52 @@ classification rules.
 
 ### 🔍 Duplicate Tab Detection
 
-- Identifies identical website URLs.
+- Identifies repeated website URLs.
 - Displays duplicate indicators.
-- Automatically deselects additional copies.
-- Allows manual selection of duplicates.
-- Displays the duplicate tab count.
+- Automatically deselects duplicate copies.
+- Allows users to manually include duplicate websites.
+- Displays the total number of duplicates.
 
 ### 💾 Workspace Management
 
-Create organised workspaces containing selected websites
-and personal work information.
+Create organised workspaces containing browser tabs and
+personal work information.
 
 Users can:
 
-- Name their workspaces.
-- Record personal notes.
-- Save current progress.
+- Create multiple workspaces.
+- Save selected browser tabs.
+- Attach personal notes.
+- Record current progress.
 - Define their next task.
-- Choose a preferred continuation page.
-- Store multiple workspaces locally.
+- Select a preferred continuation website.
 
-### ⚡ Resume My Brain
+### 🧠 Resume My Brain
 
-GhostTab's main feature is a personalised workspace dashboard
-that displays previously saved browsing sessions.
+GhostTab's main feature is a personalised dashboard that
+helps users remember their previous work context.
 
-Each workspace card includes:
+Each workspace card displays:
 
 - Workspace name
-- Date and time
-- Personal notes
+- Creation date and time
 - Current progress
+- Personal notes
 - Highlighted next task
 - Preferred continuation website
-- Number of saved websites
+- Number of saved tabs
 
-Users have two ways to resume their work.
+Users can choose between two restoration options.
 
 | Action | Functionality |
 |--------|---------------|
 | Continue | Opens the preferred continuation website |
-| Restore All | Reopens all websites saved in the workspace |
+| Restore All | Reopens every website saved in the workspace |
 
-### 🔎 Searchable Workspace History
+### 🔎 Searchable Session History
 
-Users can instantly search through saved workspaces using:
+Users can instantly search through their saved workspaces
+using:
 
 - Workspace names
 - Personal notes
@@ -174,7 +237,7 @@ Search results update dynamically as the user types.
 
 ### 🗑️ Workspace Deletion
 
-Users can remove individual workspaces through a confirmation
+Users can delete individual workspaces through a confirmation
 step that helps prevent accidental deletion.
 
 Deleting a workspace leaves currently open browser tabs
@@ -183,10 +246,22 @@ untouched.
 ### 🔒 Privacy-Focused Storage
 
 - Workspace information is stored locally.
-- No user registration is required.
+- No account registration is required.
 - No external database is used.
-- No tracking or analytics services are included.
+- No analytics or tracking services are included in the extension.
 - No paid APIs are required.
+
+### ✨ User Interface
+
+- Modern dark theme
+- Vibrant purple and pink gradients
+- Floating ghost animation
+- Custom extension logo
+- Colour-coded website categories
+- Interactive buttons and checkboxes
+- Scrollable tab list
+- Expandable workspace form
+- Highlighted next actions
 
 ---
 
@@ -194,65 +269,74 @@ untouched.
 
 ### 1. Home Interface
 
-The main popup displays open browser tabs, website categories,
-selection controls and browsing statistics.
+The main interface displays open browser tabs, browsing
+statistics, website categories and tab selection controls.
 
 <div align="center">
-    <img src="./screenshots/home.png"
-         width="380"
-         alt="GhostTab home interface with browser tabs">
+
+<img src="./screenshots/home.png"
+     width="380"
+     alt="GhostTab Home Interface">
+
 </div>
 
 ---
 
 ### 2. Duplicate Tab Detection
 
-GhostTab identifies duplicate URLs and automatically deselects
-additional copies while allowing users to include them manually.
+GhostTab identifies duplicate websites and automatically
+deselects additional copies.
 
 <div align="center">
-    <img src="./screenshots/duplicates.png"
-         width="380"
-         alt="GhostTab detecting duplicate websites">
+
+<img src="./screenshots/duplicates.png"
+     width="380"
+     alt="GhostTab Duplicate Detection">
+
 </div>
 
 ---
 
 ### 3. Capture Your Thoughts
 
-Users can save personal notes, track their progress and choose
-their next action before finishing a browsing session.
+Users can save personal notes, record progress and identify
+their next task before taking a break.
 
 <div align="center">
-    <img src="./screenshots/workspace.png"
-         width="380"
-         alt="GhostTab workspace creation form">
+
+<img src="./screenshots/workspace.png"
+     width="380"
+     alt="GhostTab Workspace Creation">
+
 </div>
 
 ---
 
 ### 4. Resume My Brain Dashboard
 
-The dashboard provides access to saved workspaces, personal
-notes, next tasks, search and restoration controls.
+The dashboard provides access to saved workspaces,
+personal notes, search, deletion and restoration controls.
 
 <div align="center">
-    <img src="./screenshots/dashboard.png"
-         width="380"
-         alt="GhostTab Resume My Brain dashboard">
+
+<img src="./screenshots/dashboard.png"
+     width="380"
+     alt="GhostTab Resume My Brain Dashboard">
+
 </div>
 
 ---
 
-## Example Use Case
+## 📋 Example Use Case
 
 Imagine a student learning JavaScript.
 
-The student has opened multiple websites, including documentation,
-video tutorials, GitHub repositories and coding exercises.
+The student has opened multiple websites, including
+documentation, tutorials, GitHub repositories and
+programming exercises.
 
-Before taking a break, the student creates a workspace with
-the following information.
+Before taking a break, the student creates the following
+workspace.
 
 | Field | Saved Information |
 |-------|-------------------|
@@ -263,11 +347,11 @@ the following information.
 | Continue From | GitHub |
 | Selected Tabs | 5 |
 
-When the student returns, GhostTab immediately displays the
-previously saved context.
+When the student returns, GhostTab displays the saved
+workspace along with their progress and next task.
 
 The student can click **Continue** to open GitHub or
-**Restore All** to reopen all five saved websites.
+**Restore All** to reopen all five websites.
 
 ---
 
@@ -280,12 +364,13 @@ The student can click **Continue** to open GitHub or
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
 </div>
 
 | Technology | Purpose |
 |------------|---------|
-| HTML5 | Extension interface |
+| HTML5 | Extension and website structure |
 | CSS3 | Styling, gradients and animations |
 | JavaScript | Application logic and interactivity |
 | Chrome Manifest V3 | Extension configuration |
@@ -293,15 +378,17 @@ The student can click **Continue** to open GitHub or
 | Chrome Storage API | Local workspace storage |
 | Git | Version control |
 | GitHub | Source code management |
+| Vercel | Promotional website deployment |
 | Visual Studio Code | Development environment |
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 GhostTab/
 ├── icon.png
+├── index.html
 ├── manifest.json
 ├── popup.html
 ├── style.css
@@ -317,10 +404,11 @@ GhostTab/
 | File | Description |
 |------|-------------|
 | icon.png | Custom GhostTab extension icon |
-| manifest.json | Chrome extension configuration and permissions |
-| popup.html | Main user interface |
-| style.css | Visual design and animations |
-| script.js | Tab detection, workspace management and application logic |
+| index.html | Promotional website and interactive preview |
+| manifest.json | Extension configuration and permissions |
+| popup.html | Main Chrome extension interface |
+| style.css | Extension styling and animations |
+| script.js | Application logic and workspace management |
 | README.md | Project documentation |
 | screenshots/ | Application screenshots |
 
@@ -330,38 +418,33 @@ GhostTab/
 
 ### Requirements
 
-- Google Chrome
-- A computer that supports loading unpacked Chrome extensions
+- Desktop Google Chrome
+- A device that supports loading unpacked Chrome extensions
 
 No additional frameworks, package managers, API keys or
 database installations are required.
 
-### Method 1 — Download from GitHub
+### Method 1 — Download the Extension
 
-1. Visit the [GhostTab repository](https://github.com/saadashrafbajpe/GhostTab).
+1. [Download GhostTab](https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip).
 
-2. Click the green **Code** button.
+2. Extract the downloaded ZIP file.
 
-3. Select **Download ZIP**.
+3. Open Google Chrome.
 
-4. Extract the downloaded ZIP file.
-
-5. Open Google Chrome.
-
-6. Enter the following address in the browser:
+4. Enter the following address in the browser:
 
    ```text
    chrome://extensions/
    ```
 
-7. Enable **Developer mode**.
+5. Enable **Developer mode**.
 
-8. Click **Load unpacked**.
+6. Click **Load unpacked**.
 
-9. Select the extracted project folder containing
-   `manifest.json`.
+7. Select the extracted folder containing `manifest.json`.
 
-10. Pin GhostTab to the Chrome toolbar.
+8. Pin GhostTab to the Chrome toolbar.
 
 GhostTab is now ready to use.
 
@@ -369,24 +452,34 @@ Keep the extracted project folder in its installation location.
 
 ### Method 2 — Clone the Repository
 
-Run the following command:
+Clone the project using Git.
 
 ```bash
 git clone https://github.com/saadashrafbajpe/GhostTab.git
 ```
 
-Navigate into the project directory:
+Navigate into the project directory.
 
 ```bash
 cd GhostTab
 ```
 
 Open Chrome's extensions page, enable Developer mode and
-select the cloned GhostTab folder using **Load unpacked**.
+load the cloned GhostTab folder using **Load unpacked**.
+
+### Run the Promotional Website Locally
+
+Open `index.html` in a web browser.
+
+Alternatively, use the following command in Windows PowerShell.
+
+```powershell
+Start-Process .\index.html
+```
 
 ---
 
-## How to Use
+## Usage
 
 ### Save a Workspace
 
@@ -405,7 +498,7 @@ select the cloned GhostTab folder using **Load unpacked**.
 ### Resume Your Work
 
 1. Open GhostTab.
-2. Scroll to the **Resume My Brain** section.
+2. Scroll to the Resume My Brain dashboard.
 3. Locate a previously saved workspace.
 4. Review your notes and progress.
 5. Click **Continue** or **Restore All**.
@@ -425,7 +518,7 @@ select the cloned GhostTab folder using **Load unpacked**.
 
 ---
 
-## Application Workflow
+## 🔄 Application Workflow
 
 ```mermaid
 flowchart TD
@@ -435,18 +528,19 @@ flowchart TD
     D --> E[Select Relevant Tabs]
     E --> F[Add Notes and Progress]
     F --> G[Save Workspace Locally]
-    G --> H[Resume My Brain]
+    G --> H[Resume My Brain Dashboard]
     H --> I[Search Workspaces]
     H --> J[Continue Working]
     H --> K[Restore All Tabs]
     H --> L[Delete Workspace]
+    L --> M[Confirm Deletion]
 ```
 
 ---
 
-## Technical Implementation
+## ⚙️ Technical Implementation
 
-### Tab Detection
+### 1. Browser Tab Detection
 
 GhostTab retrieves browser tabs using the Chrome Tabs API.
 
@@ -459,20 +553,20 @@ chrome.tabs.query({
 Only HTTP and HTTPS websites are included in the selectable
 website list.
 
-### Automatic Categorisation
+### 2. Automatic Categorisation
 
-JavaScript's URL API extracts the hostname of each website.
+The JavaScript URL API extracts website hostnames.
 
 ```javascript
 const host = new URL(url).hostname;
 ```
 
-The hostname is compared against predefined domain groups to
-determine the website category.
+These hostnames are compared against predefined domain
+groups to determine website categories.
 
-### Duplicate Detection
+### 3. Duplicate Detection
 
-A JavaScript Set stores previously encountered website URLs.
+A JavaScript Set stores previously encountered URLs.
 
 ```javascript
 const seen = new Set();
@@ -484,10 +578,10 @@ seen.add(url);
 
 Repeated URLs are identified and automatically deselected.
 
-### Workspace Storage
+### 4. Workspace Storage
 
-GhostTab stores workspace information using the Chrome
-Storage API.
+GhostTab uses the Chrome Storage API to persist workspace
+information.
 
 ```javascript
 await chrome.storage.local.set({
@@ -495,12 +589,17 @@ await chrome.storage.local.set({
 });
 ```
 
-Each workspace is assigned a unique identifier using
-`crypto.randomUUID()`.
+Each workspace receives a unique identifier and timestamp.
 
-### Workspace Restoration
+```javascript
+const id = crypto.randomUUID();
 
-Saved website URLs are reopened using the Chrome Tabs API.
+const time = Date.now();
+```
+
+### 5. Workspace Restoration
+
+Saved websites are reopened using the Chrome Tabs API.
 
 ```javascript
 await chrome.tabs.create({
@@ -513,22 +612,32 @@ The Continue action opens the preferred continuation website.
 
 Restore All opens the saved websites in background tabs.
 
+### 6. Live Workspace Search
+
+JavaScript array filtering and case-insensitive string
+matching allow users to search saved information dynamically.
+
+### 7. Workspace Deletion
+
+Unique workspace identifiers allow GhostTab to remove a
+specific workspace while preserving the remaining saved data.
+
 ---
 
-## Permissions
+## 🔐 Permissions
 
-GhostTab requires two Chrome extension permissions.
+GhostTab requires only two Chrome extension permissions.
 
 | Permission | Purpose |
 |------------|---------|
-| tabs | Read browser tab titles and URLs |
+| tabs | Access browser tab titles and URLs |
 | storage | Save and retrieve workspace information locally |
 
 The extension does not require unrestricted host permissions.
 
 ---
 
-## Data Storage and Privacy
+## 💽 Data Storage and Privacy
 
 GhostTab stores workspace information using
 `chrome.storage.local`.
@@ -543,11 +652,10 @@ The following information is stored locally:
 - Next tasks
 - Preferred continuation websites
 
-Saved workspaces remain available after closing and reopening
-Chrome.
+Saved workspaces remain available after restarting Chrome.
 
-Workspace data is specific to the browser profile and
-extension installation.
+Workspace information is specific to the browser profile
+and extension installation.
 
 Removing the extension clears its local storage.
 
@@ -556,36 +664,84 @@ or sensitive website URLs.
 
 ---
 
-## Advantages
+## 🚀 Website Deployment
 
-- Lightweight browser extension
-- Simple and intuitive interface
-- No account registration
-- No external backend
-- No paid APIs
-- Automatic duplicate detection
-- Personalised workspace context
-- Quick session restoration
-- Local data storage
+The GhostTab promotional website is deployed using Vercel.
+
+The website includes:
+
+- Responsive landing page
+- Interactive sample tab selection
+- Feature showcase
+- Application screenshot gallery
+- Installation instructions
+- Extension download button
+- GitHub repository link
+- Privacy information
+
+### Deployment URL
+
+https://ghosttab-theta.vercel.app/
+
+The website uses HTML, CSS and JavaScript without requiring
+a separate backend or build process.
 
 ---
 
-## Current Limitations
+## 🧪 Functional Testing
+
+| Test Case | Expected Result |
+|-----------|-----------------|
+| Open the extension | Popup loads successfully |
+| Read browser tabs | Correct tab count appears |
+| Select individual websites | Selection count updates |
+| Open duplicate URLs | Duplicate indicators appear |
+| Save a workspace | Workspace is stored locally |
+| Reopen the extension | Saved information remains available |
+| Search for a workspace | Matching workspaces appear |
+| Continue working | Selected continuation website opens |
+| Restore all websites | Saved websites reopen |
+| Cancel deletion | Workspace remains available |
+| Confirm deletion | Selected workspace is removed |
+
+---
+
+## ⭐ What Makes GhostTab Different?
+
+GhostTab combines tab management with the personal context
+behind a browsing session.
+
+| Feature | Traditional Bookmarks | GhostTab |
+|---------|------------------------|----------|
+| Save website links | ✅ | ✅ |
+| Group related websites | ✅ | ✅ |
+| Capture personal work notes | Limited | ✅ |
+| Record current progress | — | ✅ |
+| Define the next action | — | ✅ |
+| Automatic domain categorisation | — | ✅ |
+| Duplicate selection detection | — | ✅ |
+| Preferred continuation website | — | ✅ |
+| Resume My Brain dashboard | — | ✅ |
+
+---
+
+## ⚠️ Current Limitations
 
 - Only HTTP and HTTPS websites are available for selection.
 - Website categories are based on predefined domain rules.
 - Duplicate detection compares exact URLs.
 - Workspace information is stored locally.
 - Automatic cross-device synchronisation is unavailable.
-- Closing the popup discards unsaved form information.
-- Restoring a website does not recover unsaved form input,
-  scroll position or expired login sessions.
-- Restoring websites may open additional copies of pages that
-  are already open.
+- Closing the extension popup discards unsaved form input.
+- Restoring websites does not recover unsaved form data,
+  scroll positions or expired login sessions.
+- Restoring a workspace may open additional copies of
+  websites that are already open.
+- Installation currently requires Chrome Developer mode.
 
 ---
 
-## Future Enhancements
+## 🌱 Future Enhancements
 
 - [ ] Export and import workspaces
 - [ ] Edit existing workspaces
@@ -600,41 +756,54 @@ or sensitive website URLs.
 
 ---
 
-## Project Status
+## 📊 Development Status
 
 | Feature | Status |
 |---------|--------|
+| Chrome extension setup | ✅ Completed |
 | Browser tab detection | ✅ Completed |
-| Website categorisation | ✅ Completed |
+| Automatic categorisation | ✅ Completed |
 | Duplicate detection | ✅ Completed |
 | Individual tab selection | ✅ Completed |
 | Workspace creation | ✅ Completed |
 | Personal notes | ✅ Completed |
 | Progress tracking | ✅ Completed |
 | Next-task management | ✅ Completed |
-| Local storage | ✅ Completed |
+| Local workspace storage | ✅ Completed |
 | Resume My Brain dashboard | ✅ Completed |
 | Workspace restoration | ✅ Completed |
-| Workspace search | ✅ Completed |
+| Live workspace search | ✅ Completed |
 | Workspace deletion | ✅ Completed |
-| Custom extension icon | ✅ Completed |
+| Custom extension branding | ✅ Completed |
+| Promotional website | ✅ Completed |
+| Vercel deployment | ✅ Completed |
 
 ---
 
-## Project Context
+## 🏆 Project Context
 
 Developed for the **SOSC Recruitment Round 3 — Open Innovation
 Challenge**.
 
-The objective of this project is to explore a practical
-solution to interrupted digital workflows, browser tab clutter
-and the difficulty of remembering previous work context.
+### Domain
+
+Productivity, Browser Automation, Session Management and
+Digital Organisation.
+
+### Primary Objective
+
+To reduce the time and mental effort required to resume
+interrupted digital work.
+
+### Project Type
+
+Google Chrome Browser Extension.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**Saad Ashraf Bajpe**
+### Saad Ashraf Bajpe
 
 [![GitHub](https://img.shields.io/badge/GitHub-saadashrafbajpe-181717?style=for-the-badge&logo=github)](https://github.com/saadashrafbajpe)
 
@@ -642,10 +811,14 @@ and the difficulty of remembering previous work context.
 
 <div align="center">
 
-<img src="./icon.png" width="65" alt="GhostTab">
+<img src="./icon.png" width="75" alt="GhostTab">
 
 ### GhostTab
 
 **Save your tabs. Save your thoughts. Resume your work.**
+
+[Visit Website](https://ghosttab-theta.vercel.app/) •
+[Download Extension](https://github.com/saadashrafbajpe/GhostTab/archive/refs/heads/main.zip) •
+[GitHub Repository](https://github.com/saadashrafbajpe/GhostTab)
 
 </div>
